@@ -1,4 +1,6 @@
 node_modules/
+/context/
 settings.js
+/secrets.env
 .config.json
 .sessions.json
