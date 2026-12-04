@@ -1,5 +1,4 @@
 #pragma once
-
 #include <cstdint>
 
 constexpr char WIFI_SSID[] = "TEN_WIFI";

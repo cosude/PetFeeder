@@ -1,6 +1,6 @@
 [
     {
-        "id": "9a0ea86b2a5c3b81",
+        "id": "3c3333b005d77c69",
         "type": "tab",
         "label": "PetFeeder",
         "disabled": false,
@@ -8,202 +8,157 @@
         "env": []
     },
     {
-        "id": "558b2308bc279989",
-        "type": "inject",
-        "z": "9a0ea86b2a5c3b81",
-        "name": "Khởi tạo dashboard",
-        "props": [
-            {
-                "p": "topic",
-                "vt": "str"
+        "id": "c224fbbb6d580d2b",
+        "type": "tab",
+        "label": "Cảnh báo thức ăn",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "bb2f83757b317894",
+        "type": "tab",
+        "label": "Lịch Sử & Dự Đoán",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e1b138e605402529",
+        "type": "tab",
+        "label": "Cài Đặt",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e32dc5a67f7cb851",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "cee0ae538f4dce07",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-custom",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#7438f5",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#7438f5",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "reset": false
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#7438f5",
+                    "value": "#7438f5",
+                    "edited": true
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#f6f7fb",
+                    "edited": true
+                },
+                "page-backgroundColor": {
+                    "value": "#f6f7fb",
+                    "edited": true
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#7438f5",
+                    "edited": true
+                },
+                "group-textColor": {
+                    "value": "#000000",
+                    "edited": true
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": true
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": true
+                },
+                "widget-textColor": {
+                    "value": "#000000",
+                    "edited": true
+                },
+                "widget-backgroundColor": {
+                    "value": "#7438f5",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": true
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
             }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": true,
-        "onceDelay": 0.1,
-        "topic": "petfeeder/ui/start",
-        "x": 160,
-        "y": 80,
-        "wires": [
-            [
-                "pf-led-routing",
-                "pf-disable-preview",
-                "pf-pir",
-                "pf-servo",
-                "pf-ui-pir-state",
-                "pf-ui-servo-state",
-                "pf-history-empty",
-                "pf-prediction-empty",
-                "pf-metric-0",
-                "pf-metric-1",
-                "pf-metric-2",
-                "pf-metric-3",
-                "pf-settings-empty"
-            ]
-        ]
-    },
-    {
-        "id": "pf-led-state",
-        "type": "mqtt in",
-        "z": "9a0ea86b2a5c3b81",
-        "name": "ESP32 · Phản hồi LED",
-        "topic": "petfeeder/led/state",
-        "qos": "1",
-        "datatype": "utf8",
-        "broker": "pf-broker",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 160,
-        "y": 140,
-        "wires": [
-            [
-                "pf-led-routing"
-            ]
-        ]
-    },
-    {
-        "id": "pf-buzzer-state",
-        "type": "mqtt in",
-        "z": "9a0ea86b2a5c3b81",
-        "name": "ESP32 · Phản hồi Buzzer",
-        "topic": "petfeeder/buzzer/state",
-        "qos": "1",
-        "datatype": "utf8",
-        "broker": "pf-broker",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 160,
-        "y": 200,
-        "wires": [
-            [
-                "pf-led-routing"
-            ]
-        ]
-    },
-    {
-        "id": "pf-esp-availability",
-        "type": "mqtt in",
-        "z": "9a0ea86b2a5c3b81",
-        "name": "ESP32 · Kết nối",
-        "topic": "petfeeder/availability",
-        "qos": "1",
-        "datatype": "utf8",
-        "broker": "pf-broker",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 160,
-        "y": 260,
-        "wires": [
-            [
-                "pf-led-routing"
-            ]
-        ]
-    },
-    {
-        "id": "pf-broker-status",
-        "type": "status",
-        "z": "9a0ea86b2a5c3b81",
-        "name": "Trạng thái broker",
-        "scope": [
-            "pf-esp-availability"
-        ],
-        "x": 150,
-        "y": 320,
-        "wires": [
-            [
-                "pf-led-routing"
-            ]
-        ]
-    },
-    {
-        "id": "pf-led-routing",
-        "type": "function",
-        "z": "9a0ea86b2a5c3b81",
-        "name": "Đồng bộ thiết bị và kết nối",
-        "func": "const devices = [\n    { key: \"ledState\", set: \"petfeeder/led/set\", state: \"petfeeder/led/state\" },\n    { key: \"buzzerState\", set: \"petfeeder/buzzer/set\", state: \"petfeeder/buzzer/state\" }\n];\nconst states = [\"ON\", \"OFF\"];\n\nconst target = devices.find(device => device.set === msg.topic);\nif (target) {\n    const ready = context.get(\"online\") && states.includes(context.get(target.key));\n    if (!ready || !states.includes(msg.payload)) return null;\n    return [null, null, null, null, null, { topic: msg.topic, payload: msg.payload }];\n}\n\nif (msg.status) {\n    if (msg.status.fill === \"green\") return null;\n    context.set(\"online\", false);\n    for (const device of devices) context.set(device.key, null);\n} else if (msg.topic === \"petfeeder/availability\") {\n    context.set(\"online\", msg.payload === \"online\");\n} else {\n    const device = devices.find(entry => entry.state === msg.topic);\n    if (device) {\n        if (!states.includes(msg.payload)) return null;\n        context.set(device.key, msg.payload);\n    }\n}\n\nconst online = context.get(\"online\") === true;\nconst updates = devices.flatMap(({ key }) => {\n    const state = context.get(key);\n    const known = states.includes(state);\n    const ready = online && known;\n    const switchUpdate = { enabled: ready };\n    if (known) switchUpdate.payload = state;\n    const label = !ready ? \"Chưa rõ\" : state === \"ON\" ? \"Đang bật\" : \"Đang tắt\";\n    return [switchUpdate, { payload: label }];\n});\n\nreturn [\n    ...updates,\n    { payload: online ? \"ESP32 Online\" : \"ESP32 ngoại tuyến\", class: online ? \"pf-online\" : \"\" },\n    null\n];",
-        "outputs": 6,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "outputLabels": [
-            "Công tắc LED",
-            "Trạng thái LED",
-            "Công tắc Buzzer",
-            "Trạng thái Buzzer",
-            "Kết nối",
-            "Lệnh MQTT"
-        ],
-        "x": 450,
-        "y": 230,
-        "wires": [
-            [
-                "pf-led-switch"
-            ],
-            [
-                "pf-ui-led-state"
-            ],
-            [
-                "pf-buzzer"
-            ],
-            [
-                "pf-ui-buzzer-state"
-            ],
-            [
-                "pf-online-home",
-                "pf-online-history",
-                "pf-online-settings"
-            ],
-            [
-                "pf-led-command"
-            ]
-        ]
-    },
-    {
-        "id": "pf-disable-preview",
-        "type": "change",
-        "z": "9a0ea86b2a5c3b81",
-        "name": "Khóa điều khiển đang chờ dữ liệu",
-        "rules": [
-            {
-                "t": "set",
-                "p": "enabled",
-                "pt": "msg",
-                "to": "false",
-                "tot": "bool"
+        },
+        "site": {
+            "name": "Pet Feeder",
+            "hideToolbar": "true",
+            "allowSwipe": "false",
+            "lockMenu": "icon",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
             }
-        ],
-        "x": 470,
-        "y": 750,
-        "wires": [
-            [
-                "pf-history-filter-0",
-                "pf-history-filter-1",
-                "pf-history-filter-2",
-                "pf-history-filter-3",
-                "pf-settings-form"
-            ]
-        ]
-    },
-    {
-        "id": "pf-led-command",
-        "type": "mqtt out",
-        "z": "9a0ea86b2a5c3b81",
-        "name": "ESP32 · Gửi lệnh thiết bị",
-        "topic": "",
-        "qos": "1",
-        "retain": "false",
-        "broker": "pf-broker",
-        "x": 750,
-        "y": 385,
-        "wires": []
+        }
     },
     {
         "id": "pf-broker",
@@ -227,12 +182,12 @@
         "type": "ui-base",
         "name": "PetFeeder",
         "path": "/dashboard",
-        "headerContent": "page",
-        "navigationStyle": "icon",
-        "titleBarStyle": "fixed",
         "includeClientData": false,
         "acceptsClientConfig": [],
         "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "icon",
+        "titleBarStyle": "fixed",
         "showReconnectNotification": true,
         "showDisconnectNotification": true,
         "allowInstall": false
@@ -268,20 +223,22 @@
         "breakpoints": [
             {
                 "name": "Điện thoại",
-                "px": 0,
-                "cols": 4
+                "px": "0",
+                "cols": "4"
             },
             {
                 "name": "Máy tính bảng",
-                "px": 600,
-                "cols": 8
+                "px": "600",
+                "cols": "8"
             },
             {
                 "name": "Máy tính",
-                "px": 1024,
-                "cols": 12
+                "px": "1024",
+                "cols": "12"
             }
         ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
         "order": 1,
         "className": "",
         "visible": "true",
@@ -364,27 +321,6 @@
         "groupType": "default"
     },
     {
-        "id": "pf-online-home",
-        "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-home-connection",
-        "name": "Kết nối ESP32",
-        "label": "",
-        "order": 1,
-        "width": 0,
-        "height": 1,
-        "format": "{{msg.payload}}",
-        "layout": "row-right",
-        "style": false,
-        "wrapText": true,
-        "className": "pf-connection",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 740,
-        "y": 230,
-        "wires": []
-    },
-    {
         "id": "pf-history-connection",
         "type": "ui-group",
         "name": "Kết nối ESP32",
@@ -397,27 +333,6 @@
         "visible": "true",
         "disabled": "false",
         "groupType": "default"
-    },
-    {
-        "id": "pf-online-history",
-        "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-history-connection",
-        "name": "Kết nối ESP32",
-        "label": "",
-        "order": 1,
-        "width": 0,
-        "height": 1,
-        "format": "{{msg.payload}}",
-        "layout": "row-right",
-        "style": false,
-        "wrapText": true,
-        "className": "pf-connection",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 740,
-        "y": 270,
-        "wires": []
     },
     {
         "id": "pf-settings-connection",
@@ -434,27 +349,6 @@
         "groupType": "default"
     },
     {
-        "id": "pf-online-settings",
-        "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-settings-connection",
-        "name": "Kết nối ESP32",
-        "label": "",
-        "order": 1,
-        "width": 0,
-        "height": 1,
-        "format": "{{msg.payload}}",
-        "layout": "row-right",
-        "style": false,
-        "wrapText": true,
-        "className": "pf-connection",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 740,
-        "y": 310,
-        "wires": []
-    },
-    {
         "id": "pf-hero",
         "type": "ui-group",
         "name": "Chào mừng",
@@ -467,30 +361,6 @@
         "visible": "true",
         "disabled": "false",
         "groupType": "default"
-    },
-    {
-        "id": "pf-welcome",
-        "type": "ui-template",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-hero",
-        "page": "",
-        "ui": "",
-        "name": "Chào mừng",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "head": "",
-        "format": "<template>\n  <div class=\"pf-hero\">\n    <h2>Chào mừng trở lại! 👋</h2>\n    <span class=\"pf-hero-icon\" aria-hidden=\"true\"><v-icon icon=\"mdi-paw-outline\" size=\"42\" /></span>\n  </div>\n</template>",
-        "storeOutMessages": false,
-        "passthru": false,
-        "resendOnRefresh": false,
-        "templateScope": "local",
-        "className": "",
-        "x": 220,
-        "y": 440,
-        "wires": [
-            []
-        ]
     },
     {
         "id": "pf-food",
@@ -507,30 +377,6 @@
         "groupType": "default"
     },
     {
-        "id": "pf-food-level",
-        "type": "ui-template",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-food",
-        "page": "",
-        "ui": "",
-        "name": "Mức thức ăn",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "head": "",
-        "format": "<template>\n  <div class=\"pf-food\">\n    <div class=\"pf-food-ring\" aria-hidden=\"true\"><strong>—</strong><small>Còn lại</small></div>\n    <p>Chưa có dữ liệu cảm biến</p>\n  </div>\n</template>",
-        "storeOutMessages": false,
-        "passthru": false,
-        "resendOnRefresh": false,
-        "templateScope": "local",
-        "className": "",
-        "x": 220,
-        "y": 500,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "pf-devices",
         "type": "ui-group",
         "name": "Thiết bị & cảm biến",
@@ -545,9 +391,515 @@
         "groupType": "default"
     },
     {
-        "id": "pf-led-switch",
+        "id": "pf-status",
+        "type": "ui-group",
+        "name": "Theo dõi trạng thái",
+        "page": "pf-home",
+        "width": 12,
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "pf-status-grid",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "pf-history-filters",
+        "type": "ui-group",
+        "name": "Lọc dữ liệu",
+        "page": "pf-history",
+        "width": 12,
+        "height": 1,
+        "order": 2,
+        "showTitle": false,
+        "className": "pf-filter-group",
+        "visible": "true",
+        "disabled": "true",
+        "groupType": "default"
+    },
+    {
+        "id": "pf-history-chart",
+        "type": "ui-group",
+        "name": "Biểu đồ lượng thức ăn còn lại",
+        "page": "pf-history",
+        "width": 12,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "pf-prediction",
+        "type": "ui-group",
+        "name": "AI • Dự báo ngày hết hạt",
+        "page": "pf-history",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "pf-metrics",
+        "type": "ui-group",
+        "name": "Thông số",
+        "page": "pf-settings",
+        "width": 12,
+        "height": 1,
+        "order": 2,
+        "showTitle": false,
+        "className": "pf-metric-group",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "pf-form-group",
+        "type": "ui-group",
+        "name": "Cấu hình hiển thị",
+        "page": "pf-settings",
+        "width": 12,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "true",
+        "groupType": "default"
+    },
+    {
+        "id": "f5c78c37d96c84f5",
+        "type": "inject",
+        "z": "3c3333b005d77c69",
+        "name": "Khởi tạo dashboard",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "petfeeder/ui/start",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "58d3d02e748bfac3",
+                "c1ce947877355f63"
+            ]
+        ]
+    },
+    {
+        "id": "87c832cdd0d13cd1",
+        "type": "mqtt in",
+        "z": "3c3333b005d77c69",
+        "name": "ESP32 · Phản hồi LED",
+        "topic": "petfeeder/led/state",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "e32dc5a67f7cb851",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "58d3d02e748bfac3"
+            ]
+        ]
+    },
+    {
+        "id": "3fcd6e943c957c7f",
+        "type": "mqtt in",
+        "z": "3c3333b005d77c69",
+        "name": "ESP32 · Phản hồi Buzzer",
+        "topic": "petfeeder/buzzer/state",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "e32dc5a67f7cb851",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 200,
+        "wires": [
+            [
+                "58d3d02e748bfac3"
+            ]
+        ]
+    },
+    {
+        "id": "0ad7f90575441f79",
+        "type": "mqtt in",
+        "z": "3c3333b005d77c69",
+        "name": "ESP32 · Kết nối",
+        "topic": "petfeeder/availability",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "e32dc5a67f7cb851",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 260,
+        "wires": [
+            [
+                "58d3d02e748bfac3"
+            ]
+        ]
+    },
+    {
+        "id": "4972d3f7568054aa",
+        "type": "mqtt in",
+        "z": "3c3333b005d77c69",
+        "name": "ESP32 · Mức thức ăn",
+        "topic": "petfeeder/telemetry",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "e32dc5a67f7cb851",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 320,
+        "wires": [
+            [
+                "58d3d02e748bfac3"
+            ]
+        ]
+    },
+    {
+        "id": "736876c57b534891",
+        "type": "mqtt in",
+        "z": "3c3333b005d77c69",
+        "name": "ESP32 · PIR & Servo",
+        "topic": "petfeeder/status",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "e32dc5a67f7cb851",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 380,
+        "wires": [
+            [
+                "58d3d02e748bfac3"
+            ]
+        ]
+    },
+    {
+        "id": "c23beccf51f0878e",
+        "type": "status",
+        "z": "3c3333b005d77c69",
+        "name": "Trạng thái broker",
+        "scope": [
+            "0ad7f90575441f79"
+        ],
+        "x": 160,
+        "y": 440,
+        "wires": [
+            [
+                "58d3d02e748bfac3"
+            ]
+        ]
+    },
+    {
+        "id": "58d3d02e748bfac3",
+        "type": "function",
+        "z": "3c3333b005d77c69",
+        "name": "Đồng bộ thiết bị, cảm biến & kết nối",
+        "func": "const devices = [\n    { key: \"ledState\", set: \"petfeeder/led/set\", state: \"petfeeder/led/state\" },\n    { key: \"buzzerState\", set: \"petfeeder/buzzer/set\", state: \"petfeeder/buzzer/state\" }\n];\nconst states = [\"ON\", \"OFF\"];\n\nfunction parseJson(payload) {\n    if (payload && typeof payload === \"object\") return payload;\n    if (typeof payload === \"string\") {\n        try { return JSON.parse(payload); } catch { return null; }\n    }\n    return null;\n}\n\n// 1. Lệnh điều khiển LED / Buzzer từ UI\nconst target = devices.find(device => device.set === msg.topic);\nif (target) {\n    const ready = context.get(\"online\") && states.includes(context.get(target.key));\n    if (!ready || !states.includes(msg.payload)) return null;\n    return [null, null, null, null, null, { topic: msg.topic, payload: msg.payload }, null, null, null];\n}\n\n// 2. Dữ liệu từ broker / ESP32\nif (msg.status) {\n    if (msg.status.fill === \"green\") return null;\n    context.set(\"online\", false);\n    for (const device of devices) context.set(device.key, null);\n    context.set(\"pirState\", null);\n    context.set(\"servoState\", null);\n} else if (msg.topic === \"petfeeder/availability\") {\n    const isOnline = msg.payload === \"online\";\n    context.set(\"online\", isOnline);\n    if (!isOnline) {\n        context.set(\"pirState\", null);\n        context.set(\"servoState\", null);\n    }\n} else if (msg.topic === \"petfeeder/telemetry\") {\n    const data = parseJson(msg.payload);\n    if (!data || typeof data.food_percentage !== \"number\") return null;\n    context.set(\"foodLevel\", data.food_percentage);\n    global.set(\"latest_food_percentage\", data.food_percentage);\n} else if (msg.topic === \"petfeeder/status\") {\n    const data = parseJson(msg.payload);\n    if (!data) return null;\n    if (typeof data.pir === \"boolean\") context.set(\"pirState\", data.pir);\n    if (typeof data.servo === \"boolean\") context.set(\"servoState\", data.servo);\n} else {\n    const device = devices.find(entry => entry.state === msg.topic);\n    if (device) {\n        if (!states.includes(msg.payload)) return null;\n        context.set(device.key, msg.payload);\n    }\n}\n\n// 3. Cập nhật UI\nconst online = context.get(\"online\") === true;\nconst updates = devices.flatMap(({ key }) => {\n    const state = context.get(key);\n    const known = states.includes(state);\n    const ready = online && known;\n    const switchUpdate = { enabled: ready };\n    if (known) switchUpdate.payload = state;\n    const label = !ready ? \"Chưa rõ\" : state === \"ON\" ? \"Đang bật\" : \"Đang tắt\";\n    return [switchUpdate, { payload: label }];\n});\n\nconst foodLevel = context.get(\"foodLevel\");\nconst pirState = context.get(\"pirState\");\nconst servoState = context.get(\"servoState\");\n\nconst foodMsg = typeof foodLevel === \"number\" ? { payload: foodLevel } : null;\nconst pirMsg = {\n    payload: !online || typeof pirState !== \"boolean\"\n        ? \"Chưa rõ\"\n        : pirState ? \"Phát hiện thú cưng\" : \"Không có chuyển động\"\n};\nconst servoMsg = {\n    payload: !online || typeof servoState !== \"boolean\"\n        ? \"Chưa rõ\"\n        : servoState ? \"Đang mở\" : \"Đang đóng\"\n};\n\nreturn [\n    ...updates,\n    { payload: online ? \"ESP32 Online\" : \"ESP32 ngoại tuyến\", class: online ? \"pf-online\" : \"\" },\n    null,\n    foodMsg,\n    pirMsg,\n    servoMsg\n];",
+        "outputs": 9,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 240,
+        "wires": [
+            [
+                "e51b7d812bee9179"
+            ],
+            [
+                "fb91d0fc3a6e523a"
+            ],
+            [
+                "af906ef151f9720a"
+            ],
+            [
+                "a5e807efb2200a23"
+            ],
+            [
+                "e7be394f63479d45",
+                "8e0d20536ea347c9",
+                "f0242b2981670286"
+            ],
+            [
+                "3132ec76cdc472c7"
+            ],
+            [
+                "8bc957367171b21a"
+            ],
+            [
+                "af518a4ab8ad9e08",
+                "e59c3d3c2433669c"
+            ],
+            [
+                "b42bb713e0afb6f2",
+                "40b3e5ba7eb579f1"
+            ]
+        ],
+        "outputLabels": [
+            "Công tắc LED",
+            "Trạng thái LED",
+            "Công tắc Buzzer",
+            "Trạng thái Buzzer",
+            "Kết nối",
+            "Lệnh MQTT",
+            "Mức thức ăn (%)",
+            "Trạng thái PIR",
+            "Trạng thái Servo"
+        ]
+    },
+    {
+        "id": "3132ec76cdc472c7",
+        "type": "mqtt out",
+        "z": "3c3333b005d77c69",
+        "name": "ESP32 · Gửi lệnh thiết bị",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "e32dc5a67f7cb851",
+        "x": 1010,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "30df436067d2d181",
+        "type": "inject",
+        "z": "3c3333b005d77c69",
+        "name": "Ghi log 22:00 hằng ngày",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 22 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 680,
+        "wires": [
+            [
+                "60dc7976f335825e"
+            ]
+        ]
+    },
+    {
+        "id": "60dc7976f335825e",
+        "type": "function",
+        "z": "3c3333b005d77c69",
+        "name": "Chuẩn bị bản đo Cloud & Cảnh báo",
+        "func": "const pct = global.get(\"latest_food_percentage\");\nif (typeof pct !== \"number\") {\n    node.warn(\"Chưa có dữ liệu food_percentage để ghi log.\");\n    return null;\n}\n\nconst SUPABASE_URL = \"https://oenqtszcyorzibjeimwy.supabase.co\";\nconst SUPABASE_KEY = \"sb_publishable_GBtTv-EyQOZBkK4YTf6QgQ_EKKgGqzg\";\n\nconst postMsg = {\n    url: `${SUPABASE_URL}/rest/v1/food_history`,\n    headers: {\n        apikey: SUPABASE_KEY,\n        Authorization: `Bearer ${SUPABASE_KEY}`,\n        \"Content-Type\": \"application/json\",\n        Prefer: \"return=minimal\"\n    },\n    payload: { food_percentage: pct }\n};\n\nconst alertMsg = {\n    _msgid: msg._msgid,\n    payload: {\n        deviceId: \"esp32-petfeeder\",\n        sampleId: msg._msgid,\n        foodPercent: pct,\n        measuredAt: new Date().toISOString()\n    }\n};\n\nreturn [postMsg, alertMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 680,
+        "wires": [
+            [
+                "cf5e5561eb6c0e03"
+            ],
+            [
+                "e88d211f78fcbe18"
+            ]
+        ],
+        "outputLabels": [
+            "Supabase POST",
+            "Gửi sang Cảnh báo"
+        ]
+    },
+    {
+        "id": "cf5e5561eb6c0e03",
+        "type": "http request",
+        "z": "3c3333b005d77c69",
+        "name": "Supabase · POST food_history",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 770,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e88d211f78fcbe18",
+        "type": "link out",
+        "z": "3c3333b005d77c69",
+        "name": "Gửi bản đo sang Cảnh báo",
+        "mode": "link",
+        "links": [
+            "87eff2cb8083e457"
+        ],
+        "x": 665,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "e7be394f63479d45",
+        "type": "ui-text",
+        "z": "3c3333b005d77c69",
+        "group": "pf-home-connection",
+        "order": 1,
+        "width": 0,
+        "height": 1,
+        "name": "Kết nối ESP32",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "style": false,
+        "wrapText": true,
+        "className": "pf-connection",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 980,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "8e0d20536ea347c9",
+        "type": "ui-text",
+        "z": "3c3333b005d77c69",
+        "group": "pf-history-connection",
+        "order": 1,
+        "width": 0,
+        "height": 1,
+        "name": "Kết nối ESP32",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "style": false,
+        "wrapText": true,
+        "className": "pf-connection",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 980,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "f0242b2981670286",
+        "type": "ui-text",
+        "z": "3c3333b005d77c69",
+        "group": "pf-settings-connection",
+        "order": 1,
+        "width": 0,
+        "height": 1,
+        "name": "Kết nối ESP32",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "style": false,
+        "wrapText": true,
+        "className": "pf-connection",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 980,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "cdd6d17c988fe55d",
+        "type": "ui-template",
+        "z": "3c3333b005d77c69",
+        "group": "pf-hero",
+        "page": "",
+        "ui": "",
+        "name": "Chào mừng",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"pf-hero\">\n    <h2>Chào mừng trở lại! 👋</h2>\n    <span class=\"pf-hero-icon\" aria-hidden=\"true\"><v-icon icon=\"mdi-paw-outline\" size=\"42\" /></span>\n  </div>\n</template>",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": false,
+        "templateScope": "local",
+        "className": "",
+        "x": 430,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8bc957367171b21a",
+        "type": "ui-template",
+        "z": "3c3333b005d77c69",
+        "group": "pf-food",
+        "page": "",
+        "ui": "",
+        "name": "Mức thức ăn",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"pf-food\">\n    <div class=\"pf-food-ring\" :style=\"ringStyle\" aria-hidden=\"true\">\n      <strong>{{ hasData ? pct + '%' : '—' }}</strong>\n      <small>Còn lại</small>\n    </div>\n    <p>{{ statusText }}</p>\n  </div>\n</template>\n<script>\nexport default {\n  computed: {\n    hasData() {\n      return typeof this.msg?.payload === 'number' && !Number.isNaN(this.msg.payload);\n    },\n    pct() {\n      return this.hasData ? Math.max(0, Math.min(100, Math.round(this.msg.payload))) : 0;\n    },\n    ringStyle() {\n      if (!this.hasData) return {};\n      const color = this.pct < 20 ? '#ef4444' : this.pct < 50 ? '#f59e0b' : '#7438f5';\n      return {\n        background: `radial-gradient(#fff 62%, transparent 63%), conic-gradient(${color} ${this.pct}%, #eee7ff ${this.pct}% 100%)`,\n        border: 'none'\n      };\n    },\n    statusText() {\n      if (!this.hasData) return 'Chưa có dữ liệu cảm biến';\n      if (this.pct < 20) return 'Sắp hết hạt — hãy châm thêm!';\n      if (this.pct < 50) return 'Mức thức ăn trung bình';\n      return 'Thức ăn còn đầy đủ';\n    }\n  }\n}\n</script>",
+        "noerr": 0,
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 970,
+        "y": 390,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e51b7d812bee9179",
         "type": "ui-switch",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "3c3333b005d77c69",
         "name": "Công tắc LED",
         "label": "Đèn LED",
         "group": "pf-devices",
@@ -570,18 +922,18 @@
         "offvalueType": "str",
         "officon": "",
         "offcolor": "",
-        "x": 180,
-        "y": 370,
+        "x": 980,
+        "y": 60,
         "wires": [
             [
-                "pf-led-routing"
+                "58d3d02e748bfac3"
             ]
         ]
     },
     {
-        "id": "pf-buzzer",
+        "id": "af906ef151f9720a",
         "type": "ui-switch",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "3c3333b005d77c69",
         "name": "Công tắc Buzzer",
         "label": "Buzzer",
         "group": "pf-devices",
@@ -604,122 +956,108 @@
         "offvalueType": "str",
         "officon": "",
         "offcolor": "",
-        "x": 180,
-        "y": 410,
+        "x": 990,
+        "y": 140,
         "wires": [
             [
-                "pf-led-routing"
+                "58d3d02e748bfac3"
             ]
         ]
     },
     {
-        "id": "pf-pir",
+        "id": "af518a4ab8ad9e08",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "3c3333b005d77c69",
         "group": "pf-devices",
-        "name": "Thẻ PIR",
-        "label": "Cảm biến PIR",
         "order": 3,
         "width": 4,
         "height": 1,
+        "name": "Thẻ PIR",
+        "label": "Cảm biến PIR",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
         "wrapText": true,
         "className": "pf-device-tile pf-pir",
-        "value": "Chưa kết nối",
-        "valueType": "str",
-        "x": 430,
-        "y": 480,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 960,
+        "y": 440,
         "wires": []
     },
     {
-        "id": "pf-servo",
+        "id": "b42bb713e0afb6f2",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "3c3333b005d77c69",
         "group": "pf-devices",
-        "name": "Thẻ Servo",
-        "label": "Servo",
         "order": 4,
         "width": 3,
         "height": 1,
+        "name": "Thẻ Servo",
+        "label": "Servo",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
         "wrapText": true,
         "className": "pf-device-tile pf-servo",
-        "value": "Chưa kết nối",
-        "valueType": "str",
-        "x": 430,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 970,
         "y": 520,
         "wires": []
     },
     {
-        "id": "pf-status",
-        "type": "ui-group",
-        "name": "Theo dõi trạng thái",
-        "page": "pf-home",
-        "width": 12,
-        "height": 1,
-        "order": 5,
-        "showTitle": true,
-        "className": "pf-status-grid",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "pf-ui-pir-state",
+        "id": "e59c3d3c2433669c",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "3c3333b005d77c69",
         "group": "pf-status",
-        "name": "Trạng thái PIR",
-        "label": "PIR",
         "order": 1,
         "width": 3,
         "height": 2,
+        "name": "Trạng thái PIR",
+        "label": "PIR",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
         "wrapText": true,
         "className": "pf-status",
-        "value": "Chưa có dữ liệu",
-        "valueType": "str",
-        "x": 220,
-        "y": 570,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 980,
+        "y": 480,
         "wires": []
     },
     {
-        "id": "pf-ui-servo-state",
+        "id": "40b3e5ba7eb579f1",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "3c3333b005d77c69",
         "group": "pf-status",
-        "name": "Trạng thái Servo",
-        "label": "Servo",
         "order": 2,
         "width": 3,
         "height": 2,
+        "name": "Trạng thái Servo",
+        "label": "Servo",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
         "wrapText": true,
         "className": "pf-status",
-        "value": "Chưa có dữ liệu",
-        "valueType": "str",
-        "x": 220,
-        "y": 610,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 980,
+        "y": 560,
         "wires": []
     },
     {
-        "id": "pf-ui-led-state",
+        "id": "fb91d0fc3a6e523a",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "3c3333b005d77c69",
         "group": "pf-status",
-        "name": "Trạng thái LED",
-        "label": "LED",
         "order": 3,
         "width": 3,
         "height": 2,
+        "name": "Trạng thái LED",
+        "label": "LED",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
@@ -727,20 +1065,20 @@
         "className": "pf-status",
         "value": "payload",
         "valueType": "msg",
-        "x": 740,
-        "y": 105,
+        "x": 980,
+        "y": 100,
         "wires": []
     },
     {
-        "id": "pf-ui-buzzer-state",
+        "id": "a5e807efb2200a23",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "3c3333b005d77c69",
         "group": "pf-status",
-        "name": "Trạng thái Buzzer",
-        "label": "Buzzer",
         "order": 4,
         "width": 3,
         "height": 2,
+        "name": "Trạng thái Buzzer",
+        "label": "Buzzer",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
@@ -748,28 +1086,448 @@
         "className": "pf-status",
         "value": "payload",
         "valueType": "msg",
-        "x": 750,
-        "y": 170,
+        "x": 990,
+        "y": 180,
         "wires": []
     },
     {
-        "id": "pf-history-filters",
-        "type": "ui-group",
-        "name": "Lọc dữ liệu",
-        "page": "pf-history",
-        "width": 12,
-        "height": 1,
-        "order": 2,
-        "showTitle": false,
-        "className": "pf-filter-group",
-        "visible": "true",
-        "disabled": "true",
-        "groupType": "default"
+        "id": "326ee8cfd9e3cf82",
+        "type": "ui-template",
+        "z": "3c3333b005d77c69",
+        "group": "",
+        "page": "",
+        "ui": "pf-dashboard",
+        "name": "Giao diện PetFeeder",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": ".v-application {\n  font-family: Inter, system-ui, sans-serif;\n  color: #25243a;\n}\n\n.v-application .v-navigation-drawer {\n  background: #7438f5;\n  color: #fff;\n}\n\n.v-navigation-drawer .v-list-item {\n  margin: 6px;\n  border-radius: 12px;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item {\n  grid-template-columns: minmax(0, 1fr) 0 0;\n  padding-inline: 0;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item__prepend {\n  justify-content: center;\n  padding-inline: 0;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item__spacer {\n  display: none;\n}\n\n.v-navigation-drawer .v-list-item--active {\n  background: #fff;\n  color: #7438f5;\n}\n\n.v-navigation-drawer .v-list-item__overlay {\n  opacity: 0;\n}\n\n.v-application .v-app-bar {\n  background: #f6f7fb;\n  box-shadow: none;\n}\n\n.v-app-bar .v-toolbar-title {\n  font-size: 23px;\n  font-weight: 750;\n}\n\n.nrdb-ui-group > .v-card {\n  box-shadow: none;\n}\n\n.nrdb-ui-group .v-card-title {\n  color: #25243a;\n  font-size: 16px;\n  font-weight: 650;\n}\n\n.nrdb-ui-group.pf-connection-group > .v-card,\n.nrdb-ui-group.pf-filter-group > .v-card,\n.nrdb-ui-group.pf-metric-group > .v-card {\n  background-color: transparent !important;\n  border-color: transparent;\n}\n\n.pf-connection-group .v-card-text,\n.pf-filter-group .v-card-text,\n.pf-metric-group .v-card-text,\n.pf-hero-group .v-card-text {\n  padding: 0;\n}\n\n.pf-connection {\n  justify-self: end;\n}\n\n.pf-connection .nrdb-ui-text {\n  justify-content: flex-end;\n}\n\n.pf-connection .nrdb-ui-text-value {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 12px;\n  border-radius: 8px;\n  background: #ebeaf1;\n  color: #54556b;\n  font-size: 12px;\n  font-weight: 650;\n}\n\n.pf-connection .nrdb-ui-text-value::before {\n  content: \"\";\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: currentColor;\n}\n\n.pf-connection.pf-online .nrdb-ui-text-value {\n  background: #e8fff6;\n  color: #087956;\n}\n\n.pf-hero {\n  min-height: 106px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 24px;\n  border-radius: 16px;\n  background: #ffecc8;\n  color: #a84512;\n}\n\n.pf-hero h2 {\n  font-size: clamp(18px, 3vw, 25px);\n  font-weight: 750;\n}\n\n.pf-hero-icon {\n  display: grid;\n  place-items: center;\n  width: clamp(68px, 18vw, 220px);\n  min-height: 70px;\n  border-radius: 14px;\n  background: #fff6e5;\n  color: #d15a1a;\n}\n\n.pf-hero-group > .v-card {\n  background-color: transparent !important;\n  border: none;\n}\n\n.pf-food {\n  min-height: 210px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 18px;\n  padding: 12px;\n  text-align: center;\n}\n\n.pf-food-ring {\n  width: 116px;\n  aspect-ratio: 1;\n  display: grid;\n  place-content: center;\n  border: 8px solid #eee7ff;\n  border-radius: 50%;\n  color: #7438f5;\n}\n\n.pf-food-ring strong {\n  font-size: 34px;\n  line-height: 1;\n}\n\n.pf-food-ring small, .pf-food p {\n  color: #65677c;\n  font-size: 13px;\n}\n\n.pf-devices-layout .nrdb-layout-group--grid {\n  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n}\n\n.pf-devices-layout .nrdb-layout-group--grid > .nrdb-ui-widget {\n  grid-column: auto / span 1 !important;\n}\n\n.pf-device-tile {\n  --pf-tile: #7438f5;\n  min-height: 100px;\n  border-radius: 12px;\n  background: var(--pf-tile);\n  color: #fff;\n}\n\n.pf-device-tile .nrdb-ui-text,\n.pf-device-tile .nrdb-switch {\n  min-height: inherit;\n  padding: 12px 14px;\n}\n\n.pf-device-tile .nrdb-ui-text.nrdb-ui-text--col-center {\n  flex-flow: column nowrap;\n  align-items: flex-start;\n  justify-content: center;\n  gap: 4px;\n}\n\n.pf-device-tile .nrdb-switch {\n  align-items: center;\n}\n\n.pf-devices-layout .v-switch__track {\n  background-color: #30264b !important;\n  border: 1px solid #ede5ff;\n  opacity: 1 !important;\n}\n\n.pf-devices-layout .v-switch__thumb {\n  background-color: #fff !important;\n}\n\n.pf-devices-layout .v-switch:has(input:checked) .v-switch__track {\n  background-color: #d1fae5 !important;\n  border-color: #d1fae5;\n}\n\n.pf-devices-layout .v-switch:has(input:checked) .v-switch__thumb {\n  background-color: #065f46 !important;\n}\n\n.pf-device-tile .v-label,\n.pf-device-tile .nrdb-ui-text-label {\n  color: inherit;\n  opacity: 1;\n  font-weight: 650;\n}\n\n.pf-device-tile .nrdb-ui-text-value {\n  opacity: .9;\n  font-size: 12px;\n}\n\n.pf-buzzer { --pf-tile: #ff9064; color: #4d210e; }\n.pf-pir { --pf-tile: #38c8e5; color: #073846; }\n.pf-servo { --pf-tile: #ffc72c; color: #4b3300; }\n\n.pf-status-grid .nrdb-layout-group--grid {\n  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n}\n\n.pf-status-grid .pf-status {\n  grid-column: auto / span 1 !important;\n  min-width: 0;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--col-center,\n.pf-metric .nrdb-ui-text.nrdb-ui-text--col-center {\n  flex-flow: column nowrap;\n  align-items: flex-start;\n  gap: 4px;\n  padding: 4px 10px;\n  white-space: normal;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--col-center {\n  min-height: 72px;\n  justify-content: center;\n  padding: 10px 12px;\n  overflow: visible;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--wrap .nrdb-ui-text-value {\n  line-height: 1.35;\n  overflow: visible;\n  overflow-wrap: anywhere;\n}\n\n.pf-status .nrdb-ui-text-label, .pf-metric .nrdb-ui-text-label {\n  color: #65677c;\n  font-size: 13px;\n}\n\n.pf-status .nrdb-ui-text-value, .pf-metric .nrdb-ui-text-value {\n  color: #6930dc;\n  font-size: clamp(16px, 2vw, 22px);\n  font-weight: 750;\n}\n\n.pf-metric {\n  min-height: 82px;\n  border-radius: 12px;\n  background: white;\n}\n\n.pf-empty {\n  color: #65677c;\n}\n\n.pf-filter-group .v-btn {\n  border-radius: 20px;\n  letter-spacing: normal;\n  text-transform: none;\n}\n\n.pf-history-chart .nrdb-ui-chart-placeholder {\n  color: #65677c;\n}\n\n.pf-settings .nrdb-ui-form-actions {\n  display: flex;\n  justify-content: flex-end;\n}\n\n.pf-settings .nrdb-ui-form-actions .v-btn {\n  background-color: #d3f5de !important;\n  color: #166534 !important;\n  opacity: 1;\n}\n\n@media (min-width: 600px) {\n  .pf-connection-group {\n    position: fixed !important;\n    top: 5px;\n    right: 20px;\n    z-index: 1100;\n    width: 170px;\n  }\n}\n\n@media (max-width: 899px) {\n  .pf-status-grid .nrdb-layout-group--grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n\n@media (max-width: 575px) {\n  .v-app-bar .v-toolbar-title { font-size: 18px; }\n  .pf-hero { padding: 12px 16px; }\n  .pf-device-tile .nrdb-ui-text,\n  .pf-device-tile .nrdb-switch { padding: 8px; }\n}\n\n@media (max-width: 359px) {\n  .pf-status-grid .nrdb-layout-group--grid {\n    grid-template-columns: minmax(0, 1fr) !important;\n  }\n}\n\n@media (max-width: 479px) {\n  .pf-devices-layout .nrdb-layout-group--grid,\n  .pf-settings .nrdb-ui-form-rows--split {\n    grid-template-columns: minmax(0, 1fr) !important;\n  }\n}",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": false,
+        "templateScope": "site:style",
+        "className": "",
+        "x": 620,
+        "y": 100,
+        "wires": [
+            []
+        ]
     },
     {
-        "id": "pf-history-filter-0",
+        "id": "c1ce947877355f63",
+        "type": "link out",
+        "z": "3c3333b005d77c69",
+        "name": "Gửi hiển thị lịch sử mức thức ăn",
+        "mode": "link",
+        "links": [
+            "5134edbf7157648e"
+        ],
+        "x": 335,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "87eff2cb8083e457",
+        "type": "link in",
+        "z": "c224fbbb6d580d2b",
+        "name": "Chức năng 5 · Bản đo định kỳ",
+        "links": [
+            "e88d211f78fcbe18"
+        ],
+        "x": 195,
+        "y": 60,
+        "wires": [
+            [
+                "9eedcf167e70fe2d"
+            ]
+        ]
+    },
+    {
+        "id": "2e7cecb55edaa391",
+        "type": "inject",
+        "z": "c224fbbb6d580d2b",
+        "name": "Mẫu · Hạt còn 25%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "25",
+        "payloadType": "num",
+        "x": 175,
+        "y": 155,
+        "wires": [
+            [
+                "dc8a65f487bc01fc"
+            ]
+        ]
+    },
+    {
+        "id": "c0c80e84cbcf5f52",
+        "type": "inject",
+        "z": "c224fbbb6d580d2b",
+        "name": "Mẫu · Hạt còn 20%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "20",
+        "payloadType": "num",
+        "x": 175,
+        "y": 199,
+        "wires": [
+            [
+                "dc8a65f487bc01fc"
+            ]
+        ]
+    },
+    {
+        "id": "370bf18fcb449010",
+        "type": "inject",
+        "z": "c224fbbb6d580d2b",
+        "name": "Mẫu · Hạt còn 15%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "15",
+        "payloadType": "num",
+        "x": 175,
+        "y": 243,
+        "wires": [
+            [
+                "dc8a65f487bc01fc"
+            ]
+        ]
+    },
+    {
+        "id": "926c1bed8826f0c7",
+        "type": "inject",
+        "z": "c224fbbb6d580d2b",
+        "name": "Mẫu · Hạt còn 12%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "12",
+        "payloadType": "num",
+        "x": 175,
+        "y": 287,
+        "wires": [
+            [
+                "dc8a65f487bc01fc"
+            ]
+        ]
+    },
+    {
+        "id": "609bce0461ac7988",
+        "type": "inject",
+        "z": "c224fbbb6d580d2b",
+        "name": "Mẫu · Hạt còn 60%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "60",
+        "payloadType": "num",
+        "x": 175,
+        "y": 331,
+        "wires": [
+            [
+                "dc8a65f487bc01fc"
+            ]
+        ]
+    },
+    {
+        "id": "f242a9a5ebb7c76d",
+        "type": "inject",
+        "z": "c224fbbb6d580d2b",
+        "name": "Mẫu · Hạt còn 18%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "18",
+        "payloadType": "num",
+        "x": 175,
+        "y": 375,
+        "wires": [
+            [
+                "dc8a65f487bc01fc"
+            ]
+        ]
+    },
+    {
+        "id": "aa0349134864e940",
+        "type": "inject",
+        "z": "c224fbbb6d580d2b",
+        "name": "Phát lại bản đo mẫu",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "payload": "repeat",
+        "payloadType": "str",
+        "x": 175,
+        "y": 419,
+        "wires": [
+            [
+                "dc8a65f487bc01fc"
+            ]
+        ]
+    },
+    {
+        "id": "dc8a65f487bc01fc",
+        "type": "function",
+        "z": "c224fbbb6d580d2b",
+        "name": "Tạo bản đo mô phỏng",
+        "func": "let reading = context.get(\"lastReading\");\nif (msg.payload !== \"repeat\") {\n    const previousTime = reading ? Date.parse(reading.measuredAt) : 0;\n    const now = Math.max(Date.now(), previousTime + 1);\n    reading = {\n        deviceId: \"petfeeder-simulated\",\n        sampleId: msg._msgid,\n        foodPercent: msg.payload,\n        measuredAt: new Date(now).toISOString()\n    };\n    context.set(\"lastReading\", reading);\n}\nif (!reading) return null;\nmsg.foodAlertSimulated = true;\nmsg.payload = reading;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 275,
+        "wires": [
+            [
+                "9eedcf167e70fe2d"
+            ]
+        ],
+        "outputLabels": [
+            "Bản đo simulated"
+        ]
+    },
+    {
+        "id": "9eedcf167e70fe2d",
+        "type": "function",
+        "z": "c224fbbb6d580d2b",
+        "name": "Kiểm tra ngưỡng và gửi trùng",
+        "func": "const simulated = msg.foodAlertSimulated === true;\nconst mode = simulated ? \"simulated\" : \"live\";\nconst reading = msg.payload;\nconst configuredThreshold = global.get(\"food_low_threshold\") ?? env.get(\"FOOD_LOW_THRESHOLD_PCT\");\nconst threshold = configuredThreshold === \"\" || configuredThreshold === undefined\n    ? 20 : Number(configuredThreshold);\nconst info = { mode, deviceId: reading?.deviceId, sampleId: reading?.sampleId,\n    foodPercent: Number.isFinite(reading?.foodPercent) ? reading.foodPercent : undefined, threshold };\nconst skip = status => [null, null, { payload: { ...info, status } }];\n\nif (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {\n    return skip(\"invalid-threshold\");\n}\nif (!reading || typeof reading.deviceId !== \"string\" || !/^[a-zA-Z0-9_-]{1,64}$/.test(reading.deviceId) ||\n    typeof reading.sampleId !== \"string\" || !reading.sampleId.trim() ||\n    !Number.isFinite(reading.foodPercent) || reading.foodPercent < 0 || reading.foodPercent > 100 ||\n    typeof reading.measuredAt !== \"string\" || !/(?:Z|[+-]\\d{2}:\\d{2})$/.test(reading.measuredAt)) {\n    return skip(\"invalid-reading\");\n}\nconst measuredAtMs = Date.parse(reading.measuredAt);\nif (!Number.isFinite(measuredAtMs)) return skip(\"invalid-reading\");\n\nconst store = simulated ? undefined : \"foodAlerts\";\nconst stateKey = \"foodAlert_\" + mode + \"_\" + reading.deviceId;\nconst pendingKey = stateKey + \"_pending\";\nconst previous = flow.get(stateKey, store);\nif (previous?.sampleId === reading.sampleId || measuredAtMs <= (previous?.measuredAtMs ?? -Infinity)) {\n    return skip(\"duplicate-or-older\");\n}\n\nconst low = reading.foodPercent < threshold;\nconst alerted = low && previous?.alerted === true;\nflow.set(stateKey, { sampleId: reading.sampleId, measuredAtMs, alerted }, store);\nif (!low) {\n    flow.set(pendingKey, undefined);\n    return skip(\"at-or-above-threshold\");\n}\nif (alerted) return skip(\"already-alerted\");\nif (flow.get(pendingKey)) return skip(\"send-in-progress\");\n\nconst requestId = msg._msgid;\nflow.set(pendingKey, requestId);\nconst time = new Date(measuredAtMs).toLocaleString(\"vi-VN\", { timeZone: \"Asia/Ho_Chi_Minh\" });\nconst text = \"🐾 PetFeeder còn \" + reading.foodPercent + \"% thức ăn, dưới ngưỡng \" + threshold +\n    \"%. Đo lúc \" + time + \". Bạn hãy châm thêm hạt.\";\nconst request = { _msgid: requestId, foodAlert: { ...info, stateKey, pendingKey, requestId, attempt: 1, text } };\n\nif (simulated) return [null, { ...request, statusCode: 200, payload: { ok: true } }, null];\nreturn [request, null, null];",
+        "outputs": 3,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 100,
+        "wires": [
+            [
+                "caa02a78cf3067f7"
+            ],
+            [
+                "76955df0e42cb5b9"
+            ],
+            [
+                "1efb886d45ae5318"
+            ]
+        ],
+        "outputLabels": [
+            "Gửi thật",
+            "Telegram mô phỏng",
+            "Kết quả kiểm tra"
+        ]
+    },
+    {
+        "id": "caa02a78cf3067f7",
+        "type": "function",
+        "z": "c224fbbb6d580d2b",
+        "name": "Tạo yêu cầu Telegram",
+        "func": "const alert = msg.foodAlert;\nif (!alert || flow.get(alert.pendingKey) !== alert.requestId) return null;\n\nconst token = env.get(\"TELEGRAM_BOT_TOKEN\");\nconst chatId = env.get(\"TELEGRAM_CHAT_ID\");\nif (typeof token !== \"string\" || !/^\\d+:[a-zA-Z0-9_-]+$/.test(token) ||\n    !/^-?\\d+$/.test(String(chatId ?? \"\"))) {\n    return [null, { _msgid: msg._msgid, foodAlert: alert, statusCode: \"configuration-error\" }];\n}\n\nmsg.url = \"https://api.telegram.org/bot\" + token + \"/sendMessage\";\nmsg.headers = { \"content-type\": \"application/json\" };\nmsg.requestTimeout = 8000;\nmsg.followRedirects = false;\nmsg.payload = { chat_id: chatId, text: alert.text };\nreturn [msg, null];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 80,
+        "wires": [
+            [
+                "d71599836669280e"
+            ],
+            [
+                "76955df0e42cb5b9"
+            ]
+        ],
+        "outputLabels": [
+            "Yêu cầu HTTP",
+            "Lỗi cấu hình"
+        ]
+    },
+    {
+        "id": "d71599836669280e",
+        "type": "http request",
+        "z": "c224fbbb6d580d2b",
+        "name": "Telegram · sendMessage",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": true,
+        "headers": [],
+        "x": 1030,
+        "y": 70,
+        "wires": [
+            [
+                "76955df0e42cb5b9"
+            ]
+        ]
+    },
+    {
+        "id": "8daadbfacaeb91ba",
+        "type": "catch",
+        "z": "c224fbbb6d580d2b",
+        "name": "Lỗi kết nối Telegram",
+        "scope": [
+            "d71599836669280e"
+        ],
+        "uncaught": false,
+        "x": 1020,
+        "y": 137,
+        "wires": [
+            [
+                "76955df0e42cb5b9"
+            ]
+        ]
+    },
+    {
+        "id": "76955df0e42cb5b9",
+        "type": "function",
+        "z": "c224fbbb6d580d2b",
+        "name": "Xác nhận gửi cảnh báo",
+        "func": "const alert = msg.foodAlert;\nif (!alert || flow.get(alert.pendingKey) !== alert.requestId) return null;\nconst store = alert.mode === \"simulated\" ? undefined : \"foodAlerts\";\nconst { mode, deviceId, sampleId, foodPercent, threshold, text } = alert;\nconst audit = (status, extra = {}) => ({ payload: {\n    mode, deviceId, sampleId, foodPercent, threshold, status, ...extra\n} });\n\nconst sent = msg.statusCode >= 200 && msg.statusCode < 300 && msg.payload?.ok === true;\nif (sent) {\n    const state = flow.get(alert.stateKey, store);\n    flow.set(alert.stateKey, { ...state, alerted: true }, store);\n    flow.set(alert.pendingKey, undefined);\n    return [audit(mode === \"simulated\" ? \"would-send\" : \"sent\", { text }), null];\n}\n\nconst retryAfter = msg.payload?.parameters?.retry_after;\nif (msg.statusCode === 429 && Number.isFinite(retryAfter) && retryAfter >= 0 && alert.attempt < 3) {\n    return [audit(\"retry-scheduled\", { retryAfter }),\n        { _msgid: msg._msgid, foodAlert: { ...alert, attempt: alert.attempt + 1 },\n            delay: Math.max(1000, retryAfter * 1000) }];\n}\n\nflow.set(alert.pendingKey, undefined);\nconst status = msg.statusCode === \"configuration-error\" ? \"configuration-error\" : \"send-failed\";\nconst errorCode = Number.isInteger(msg.statusCode) ? msg.statusCode : msg.error ? \"connection-error\" : undefined;\nreturn [audit(status, { errorCode }), null];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 220,
+        "wires": [
+            [
+                "1efb886d45ae5318"
+            ],
+            [
+                "fb0b47c93b98b3c3"
+            ]
+        ],
+        "outputLabels": [
+            "Kết quả",
+            "Thử lại"
+        ]
+    },
+    {
+        "id": "fb0b47c93b98b3c3",
+        "type": "delay",
+        "z": "c224fbbb6d580d2b",
+        "name": "Chờ theo retry_after",
+        "pauseType": "delayv",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1040,
+        "y": 295,
+        "wires": [
+            [
+                "caa02a78cf3067f7"
+            ]
+        ]
+    },
+    {
+        "id": "1efb886d45ae5318",
+        "type": "debug",
+        "z": "c224fbbb6d580d2b",
+        "name": "Kết quả cảnh báo thức ăn",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 810,
+        "y": 350,
+        "wires": []
+    },
+    {
+        "id": "ff71106ac425c76b",
+        "type": "function",
+        "z": "bb2f83757b317894",
+        "name": "Tạo truy vấn Supabase (GET)",
+        "func": "const SUPABASE_URL = \"https://oenqtszcyorzibjeimwy.supabase.co\";\nconst SUPABASE_KEY = \"sb_publishable_GBtTv-EyQOZBkK4YTf6QgQ_EKKgGqzg\";\n\nconst range = (msg.payload && [\"7d\", \"30d\", \"month\"].includes(msg.payload))\n    ? msg.payload\n    : (flow.get(\"selected_range\") || \"7d\");\nflow.set(\"selected_range\", range);\n\nconst now = new Date();\nlet since;\nif (range === \"30d\") {\n    since = new Date(now.getTime() - 30 * 86400000);\n} else if (range === \"month\") {\n    since = new Date(now.getFullYear(), now.getMonth(), 1);\n} else {\n    since = new Date(now.getTime() - 7 * 86400000);\n}\n\nmsg.url = `${SUPABASE_URL}/rest/v1/food_history?select=created_at,food_percentage&created_at=gte.${encodeURIComponent(since.toISOString())}&order=created_at.asc`;\nmsg.headers = {\n    apikey: SUPABASE_KEY,\n    Authorization: `Bearer ${SUPABASE_KEY}`\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 440,
+        "wires": [
+            [
+                "6bceb9a2d272335c"
+            ]
+        ]
+    },
+    {
+        "id": "550712acdb0f6db0",
         "type": "ui-button",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "bb2f83757b317894",
         "group": "pf-history-filters",
         "name": "7 ngày",
         "label": "7 ngày",
@@ -778,25 +1536,27 @@
         "height": 1,
         "emulateClick": false,
         "tooltip": "",
-        "textColor": "#ffffff",
-        "buttonColor": "#7438f5",
+        "className": "",
         "icon": "",
         "iconPosition": "left",
-        "payload": "",
+        "payload": "7d",
         "payloadType": "str",
         "topic": "",
         "topicType": "str",
-        "className": "",
-        "x": 470,
-        "y": 600,
+        "buttonColor": "#7438f5",
+        "textColor": "#ffffff",
+        "x": 130,
+        "y": 380,
         "wires": [
-            []
+            [
+                "ff71106ac425c76b"
+            ]
         ]
     },
     {
-        "id": "pf-history-filter-1",
+        "id": "064ce1e03ad57ddc",
         "type": "ui-button",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "bb2f83757b317894",
         "group": "pf-history-filters",
         "name": "30 ngày",
         "label": "30 ngày",
@@ -805,25 +1565,28 @@
         "height": 1,
         "emulateClick": false,
         "tooltip": "",
-        "textColor": "#54556b",
-        "buttonColor": "#ffffff",
+        "className": "",
         "icon": "",
         "iconPosition": "left",
-        "payload": "",
+        "payload": "30d",
         "payloadType": "str",
         "topic": "",
         "topicType": "str",
-        "className": "",
-        "x": 470,
-        "y": 640,
+        "buttonColor": "#ffffff",
+        "textColor": "#54556b",
+        "enableClick": true,
+        "x": 120,
+        "y": 420,
         "wires": [
-            []
+            [
+                "ff71106ac425c76b"
+            ]
         ]
     },
     {
-        "id": "pf-history-filter-2",
+        "id": "76da73036a120195",
         "type": "ui-button",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "bb2f83757b317894",
         "group": "pf-history-filters",
         "name": "Tháng này",
         "label": "Tháng này",
@@ -832,25 +1595,27 @@
         "height": 1,
         "emulateClick": false,
         "tooltip": "",
-        "textColor": "#54556b",
-        "buttonColor": "#ffffff",
+        "className": "",
         "icon": "",
         "iconPosition": "left",
-        "payload": "",
+        "payload": "month",
         "payloadType": "str",
         "topic": "",
         "topicType": "str",
-        "className": "",
-        "x": 470,
-        "y": 680,
+        "buttonColor": "#ffffff",
+        "textColor": "#54556b",
+        "x": 110,
+        "y": 460,
         "wires": [
-            []
+            [
+                "ff71106ac425c76b"
+            ]
         ]
     },
     {
-        "id": "pf-history-filter-3",
+        "id": "c96e144499fee0ea",
         "type": "ui-button",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "bb2f83757b317894",
         "group": "pf-history-filters",
         "name": "Làm mới dữ liệu",
         "label": "Làm mới dữ liệu",
@@ -859,60 +1624,78 @@
         "height": 1,
         "emulateClick": false,
         "tooltip": "",
-        "textColor": "#ffffff",
-        "buttonColor": "#16824c",
+        "className": "",
         "icon": "refresh",
         "iconPosition": "left",
-        "payload": "",
+        "payload": "refresh",
         "payloadType": "str",
         "topic": "",
         "topicType": "str",
-        "className": "",
-        "x": 470,
-        "y": 720,
+        "buttonColor": "#16824c",
+        "textColor": "#ffffff",
+        "x": 100,
+        "y": 500,
         "wires": [
-            []
+            [
+                "ff71106ac425c76b"
+            ]
         ]
     },
     {
-        "id": "pf-history-chart",
-        "type": "ui-group",
-        "name": "Biểu đồ lượng thức ăn còn lại",
-        "page": "pf-history",
-        "width": 12,
-        "height": 1,
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "pf-history-empty",
-        "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-history-chart",
-        "name": "Trạng thái dữ liệu",
-        "label": "",
-        "order": 1,
-        "width": 0,
-        "height": 1,
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": false,
-        "wrapText": true,
-        "className": "pf-empty",
-        "value": "Chưa có dữ liệu lịch sử",
-        "valueType": "str",
-        "x": 740,
+        "id": "6bceb9a2d272335c",
+        "type": "http request",
+        "z": "bb2f83757b317894",
+        "name": "Supabase · GET food_history",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 810,
         "y": 440,
-        "wires": []
+        "wires": [
+            [
+                "d357c4db0d6475a2"
+            ]
+        ]
     },
     {
-        "id": "pf-chart",
+        "id": "d357c4db0d6475a2",
+        "type": "function",
+        "z": "bb2f83757b317894",
+        "name": "Định dạng biểu đồ Dashboard 2.0",
+        "func": "const rows = Array.isArray(msg.payload) ? msg.payload : [];\nif (rows.length === 0) {\n    return [\n        { payload: [] },\n        { payload: \"Chưa có dữ liệu lịch sử trong khoảng thời gian này\" }\n    ];\n}\n\nconst points = rows.map(r => ({\n    x: new Date(r.created_at).getTime(),\n    y: Number(r.food_percentage)\n}));\n\nreturn [\n    { action: \"replace\", topic: \"Lượng thức ăn (%)\", payload: points },\n    { payload: `Hiển thị ${points.length} bản ghi` }\n];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1140,
+        "y": 440,
+        "wires": [
+            [
+                "aac7ccf017331bd4"
+            ],
+            [
+                "1313c1505dc9312e"
+            ]
+        ],
+        "outputLabels": [
+            "Dữ liệu biểu đồ",
+            "Trạng thái"
+        ]
+    },
+    {
+        "id": "aac7ccf017331bd4",
         "type": "ui-chart",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "bb2f83757b317894",
         "group": "pf-history-chart",
         "name": "Lịch sử thức ăn",
         "label": "",
@@ -921,29 +1704,37 @@
         "category": "topic",
         "categoryType": "msg",
         "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
         "xAxisType": "time",
         "xAxisFormat": "",
         "xAxisFormatType": "auto",
         "xmin": "",
         "xmax": "",
         "yAxisLabel": "%",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
         "ymin": "0",
         "ymax": "100",
         "bins": 10,
-        "action": "append",
+        "action": "replace",
         "stackSeries": false,
         "pointShape": "circle",
-        "pointRadius": 0,
+        "pointRadius": 3,
         "showLegend": false,
-        "removeOlder": 7,
+        "removeOlder": 30,
         "removeOlderUnit": "86400",
         "removeOlderPoints": "",
         "colors": [
-            "#7438f5"
+            "#7438f5",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
         ],
         "textColor": [
             "#65677c"
@@ -954,39 +1745,46 @@
         ],
         "gridColorDefault": true,
         "width": 12,
-        "height": 4,
+        "height": "8",
         "className": "pf-history-chart",
         "interpolation": "linear",
-        "x": 740,
-        "y": 480,
+        "x": 1420,
+        "y": 420,
         "wires": [
             []
         ]
     },
     {
-        "id": "pf-prediction",
-        "type": "ui-group",
-        "name": "AI • Dự báo ngày hết hạt",
-        "page": "pf-history",
-        "width": 6,
-        "height": 1,
-        "order": 4,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "pf-prediction-empty",
+        "id": "1313c1505dc9312e",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-prediction",
-        "name": "Trạng thái dự báo",
-        "label": "",
+        "z": "bb2f83757b317894",
+        "group": "pf-history-chart",
         "order": 1,
         "width": 0,
         "height": 1,
+        "name": "Trạng thái dữ liệu",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "wrapText": true,
+        "className": "pf-empty",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1430,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "b5142a95a780c4df",
+        "type": "ui-text",
+        "z": "bb2f83757b317894",
+        "group": "pf-prediction",
+        "order": 1,
+        "width": 0,
+        "height": 1,
+        "name": "Trạng thái dự báo",
+        "label": "",
         "format": "{{msg.payload}}",
         "layout": "row-center",
         "style": false,
@@ -994,126 +1792,225 @@
         "className": "pf-empty",
         "value": "Chưa có dự báo",
         "valueType": "str",
-        "x": 740,
-        "y": 520,
+        "x": 1430,
+        "y": 360,
         "wires": []
     },
     {
-        "id": "pf-metrics",
-        "type": "ui-group",
-        "name": "Thông số",
-        "page": "pf-settings",
-        "width": 12,
-        "height": 1,
-        "order": 2,
-        "showTitle": false,
-        "className": "pf-metric-group",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
+        "id": "5134edbf7157648e",
+        "type": "link in",
+        "z": "bb2f83757b317894",
+        "name": "Chức năng hiển thị lịch sử mức thức ăn",
+        "links": [
+            "c1ce947877355f63"
+        ],
+        "x": 225,
+        "y": 260,
+        "wires": [
+            [
+                "ff71106ac425c76b"
+            ]
+        ]
     },
     {
-        "id": "pf-metric-0",
+        "id": "9197aaea9a11f3e8",
+        "type": "mqtt in",
+        "z": "e1b138e605402529",
+        "name": "ESP32 · Cấu hình hiện tại",
+        "topic": "petfeeder/config/state",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "e32dc5a67f7cb851",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 410,
+        "y": 500,
+        "wires": [
+            [
+                "447022d19a6f8871"
+            ]
+        ]
+    },
+    {
+        "id": "447022d19a6f8871",
+        "type": "function",
+        "z": "e1b138e605402529",
+        "name": "Hiển thị cấu hình ESP32",
+        "func": "const cfg = msg.payload;\nif (!cfg || typeof cfg !== \"object\") return null;\n\nconst pir = Number.isFinite(cfg.pir_s) ? `${cfg.pir_s}s` : \"—\";\nconst servo = Number.isFinite(cfg.servo_s) ? `${cfg.servo_s}s` : \"—\";\nlet cooldown = \"—\";\nif (Number.isFinite(cfg.cooldown_s)) {\n    if (cfg.cooldown_s >= 3600) {\n        cooldown = `${+(cfg.cooldown_s / 3600).toFixed(2)}h`;\n    } else if (cfg.cooldown_s >= 60) {\n        cooldown = `${+(cfg.cooldown_s / 60).toFixed(1)}m`;\n    } else {\n        cooldown = `${cfg.cooldown_s}s`;\n    }\n}\n\nreturn [\n    { payload: pir },\n    { payload: servo },\n    { payload: cooldown },\n    { payload: \"Đã đồng bộ cấu hình từ ESP32\" }\n];",
+        "outputs": 4,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 500,
+        "wires": [
+            [
+                "6696f3ac848f9bea"
+            ],
+            [
+                "6edcfb8b9fb1c7a0"
+            ],
+            [
+                "0483ec6dd068c923"
+            ],
+            [
+                "307d4b46a5cc63ee"
+            ]
+        ],
+        "outputLabels": [
+            "PIR (s)",
+            "Servo (s)",
+            "Cooldown",
+            "Trạng thái"
+        ]
+    },
+    {
+        "id": "02de683de95e2d98",
+        "type": "function",
+        "z": "e1b138e605402529",
+        "name": "Tạo gói tin cấu hình",
+        "func": "const form = msg.payload || {};\nconst payload = {};\n\nif (Number(form.pirSeconds) > 0) payload.pir_s = Math.round(Number(form.pirSeconds));\nif (Number(form.servoSeconds) > 0) payload.servo_s = Math.round(Number(form.servoSeconds));\nif (Number(form.feedingInterval) > 0) {\n    const unitMultiplier = { s: 1, m: 60, h: 3600 };\n    const mult = unitMultiplier[form.feedingUnit] || 3600; // defaults to hours if unselected\n    payload.cooldown_s = Math.round(Number(form.feedingInterval) * mult);\n}\n\nlet thresholdMsg = null;\nif (Number(form.foodThreshold) > 0 && Number(form.foodThreshold) <= 100) {\n    const t = Math.round(Number(form.foodThreshold));\n    global.set(\"food_low_threshold\", t);\n    thresholdMsg = { payload: `${t}%` };\n}\n\nif (Object.keys(payload).length === 0 && !thresholdMsg) {\n    node.warn(\"Nhập ít nhất một giá trị dương hợp lệ.\");\n    return [null, null, { payload: \"Vui lòng nhập ít nhất 1 thông số hợp lệ (> 0)\" }];\n}\n\nconst mqttMsg = Object.keys(payload).length > 0 ? { payload } : null;\nreturn [mqttMsg, thresholdMsg, { payload: \"Đã gửi cấu hình xuống ESP32...\" }];",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1570,
+        "y": 480,
+        "wires": [
+            [
+                "f592cacee8807941"
+            ],
+            [
+                "fb16377b9944e5d0"
+            ],
+            [
+                "307d4b46a5cc63ee"
+            ]
+        ],
+        "outputLabels": [
+            "MQTT Config",
+            "Ngưỡng thức ăn",
+            "Trạng thái"
+        ]
+    },
+    {
+        "id": "f592cacee8807941",
+        "type": "mqtt out",
+        "z": "e1b138e605402529",
+        "name": "ESP32 · Cập nhật cấu hình",
+        "topic": "petfeeder/config/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "e32dc5a67f7cb851",
+        "x": 1900,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "fb16377b9944e5d0",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "e1b138e605402529",
         "group": "pf-metrics",
-        "name": "Ngưỡng cảnh báo thức ăn (%)",
-        "label": "Ngưỡng cảnh báo thức ăn (%)",
         "order": 1,
         "width": 3,
         "height": 1,
+        "name": "Ngưỡng cảnh báo thức ăn (%)",
+        "label": "Ngưỡng cảnh báo thức ăn (%)",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
         "wrapText": true,
         "className": "pf-metric",
-        "value": "—",
-        "valueType": "str",
-        "x": 1010,
-        "y": 440,
-        "wires": []
-    },
-    {
-        "id": "pf-metric-1",
-        "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-metrics",
-        "name": "Thời gian PIR phát hiện (s)",
-        "label": "Thời gian PIR phát hiện (s)",
-        "order": 2,
-        "width": 3,
-        "height": 1,
-        "format": "{{msg.payload}}",
-        "layout": "col-center",
-        "style": false,
-        "wrapText": true,
-        "className": "pf-metric",
-        "value": "—",
-        "valueType": "str",
-        "x": 1010,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1910,
         "y": 480,
         "wires": []
     },
     {
-        "id": "pf-metric-2",
+        "id": "6696f3ac848f9bea",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "e1b138e605402529",
         "group": "pf-metrics",
-        "name": "Thời gian mở Servo (s)",
-        "label": "Thời gian mở Servo (s)",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "name": "Thời gian PIR phát hiện (s)",
+        "label": "Thời gian PIR phát hiện (s)",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "wrapText": true,
+        "className": "pf-metric",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1040,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "6edcfb8b9fb1c7a0",
+        "type": "ui-text",
+        "z": "e1b138e605402529",
+        "group": "pf-metrics",
         "order": 3,
         "width": 3,
         "height": 1,
+        "name": "Thời gian mở Servo (s)",
+        "label": "Thời gian mở Servo (s)",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
         "wrapText": true,
         "className": "pf-metric",
-        "value": "—",
-        "valueType": "str",
-        "x": 1010,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1030,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "0483ec6dd068c923",
+        "type": "ui-text",
+        "z": "e1b138e605402529",
+        "group": "pf-metrics",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "name": "Thời gian chờ giữa các lần cho ăn (h)",
+        "label": "Thời gian chờ giữa các lần cho ăn (h)",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "wrapText": true,
+        "className": "pf-metric",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1070,
         "y": 520,
         "wires": []
     },
     {
-        "id": "pf-metric-3",
-        "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "pf-metrics",
-        "name": "Thời gian chờ giữa các lần cho ăn (h)",
-        "label": "Thời gian chờ giữa các lần cho ăn (h)",
-        "order": 4,
-        "width": 3,
-        "height": 1,
-        "format": "{{msg.payload}}",
-        "layout": "col-center",
-        "style": false,
-        "wrapText": true,
-        "className": "pf-metric",
-        "value": "—",
-        "valueType": "str",
-        "x": 1010,
-        "y": 560,
-        "wires": []
-    },
-    {
-        "id": "pf-form-group",
-        "type": "ui-group",
-        "name": "Cấu hình hiển thị",
-        "page": "pf-settings",
-        "width": 12,
-        "height": 1,
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "true",
-        "groupType": "default"
-    },
-    {
-        "id": "pf-settings-form",
+        "id": "fb1e316b4bbf6cac",
         "type": "ui-form",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "e1b138e605402529",
         "name": "Cài đặt thiết bị",
         "group": "pf-form-group",
         "label": "",
@@ -1143,14 +2040,27 @@
                 "rows": null
             },
             {
-                "label": "Thời gian chờ giữa các lần cho ăn (h)",
+                "label": "Thời gian chờ giữa các lần cho ăn",
                 "key": "feedingInterval",
                 "type": "number",
                 "required": false,
                 "rows": null
+            },
+            {
+                "label": "Đơn vị thời gian chờ",
+                "key": "feedingUnit",
+                "type": "dropdown",
+                "required": false,
+                "rows": null
             }
         ],
-        "formValue": {},
+        "formValue": {
+            "foodThreshold": "",
+            "pirSeconds": "",
+            "servoSeconds": "",
+            "feedingInterval": "",
+            "feedingUnit": ""
+        },
         "payload": "",
         "submit": "Lưu thiết lập",
         "cancel": "",
@@ -1160,439 +2070,62 @@
         "splitLayout": true,
         "className": "pf-settings",
         "passthru": false,
-        "dropdownOptions": [],
-        "x": 1000,
-        "y": 600,
+        "dropdownOptions": [
+            {
+                "dropdown": "feedingUnit",
+                "value": "s",
+                "label": "Giây (s)"
+            },
+            {
+                "dropdown": "feedingUnit",
+                "value": "m",
+                "label": "Phút (m)"
+            },
+            {
+                "dropdown": "feedingUnit",
+                "value": "h",
+                "label": "Giờ (h)"
+            }
+        ],
+        "x": 1340,
+        "y": 480,
         "wires": [
-            []
+            [
+                "02de683de95e2d98"
+            ]
         ]
     },
     {
-        "id": "pf-settings-empty",
+        "id": "307d4b46a5cc63ee",
         "type": "ui-text",
-        "z": "9a0ea86b2a5c3b81",
+        "z": "e1b138e605402529",
         "group": "pf-form-group",
-        "name": "Trạng thái cấu hình",
-        "label": "",
         "order": 2,
         "width": 0,
         "height": 1,
+        "name": "Trạng thái cấu hình",
+        "label": "",
         "format": "{{msg.payload}}",
         "layout": "row-left",
         "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
         "wrapText": true,
         "className": "pf-empty",
-        "value": "Chưa kết nối dữ liệu cấu hình",
-        "valueType": "str",
-        "x": 1020,
-        "y": 640,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1870,
+        "y": 560,
         "wires": []
     },
     {
-        "id": "pf-styles",
-        "type": "ui-template",
-        "z": "9a0ea86b2a5c3b81",
-        "group": "",
-        "page": "",
-        "ui": "pf-dashboard",
-        "name": "Giao diện PetFeeder",
-        "order": 0,
-        "width": 0,
-        "height": 0,
-        "head": "",
-        "format": ".v-application {\n  font-family: Inter, system-ui, sans-serif;\n  color: #25243a;\n}\n\n.v-application .v-navigation-drawer {\n  background: #7438f5;\n  color: #fff;\n}\n\n.v-navigation-drawer .v-list-item {\n  margin: 6px;\n  border-radius: 12px;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item {\n  grid-template-columns: minmax(0, 1fr) 0 0;\n  padding-inline: 0;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item__prepend {\n  justify-content: center;\n  padding-inline: 0;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item__spacer {\n  display: none;\n}\n\n.v-navigation-drawer .v-list-item--active {\n  background: #fff;\n  color: #7438f5;\n}\n\n.v-navigation-drawer .v-list-item__overlay {\n  opacity: 0;\n}\n\n.v-application .v-app-bar {\n  background: #f6f7fb;\n  box-shadow: none;\n}\n\n.v-app-bar .v-toolbar-title {\n  font-size: 23px;\n  font-weight: 750;\n}\n\n.nrdb-ui-group > .v-card {\n  box-shadow: none;\n}\n\n.nrdb-ui-group .v-card-title {\n  color: #25243a;\n  font-size: 16px;\n  font-weight: 650;\n}\n\n.nrdb-ui-group.pf-connection-group > .v-card,\n.nrdb-ui-group.pf-filter-group > .v-card,\n.nrdb-ui-group.pf-metric-group > .v-card {\n  background-color: transparent !important;\n  border-color: transparent;\n}\n\n.pf-connection-group .v-card-text,\n.pf-filter-group .v-card-text,\n.pf-metric-group .v-card-text,\n.pf-hero-group .v-card-text {\n  padding: 0;\n}\n\n.pf-connection {\n  justify-self: end;\n}\n\n.pf-connection .nrdb-ui-text {\n  justify-content: flex-end;\n}\n\n.pf-connection .nrdb-ui-text-value {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 12px;\n  border-radius: 8px;\n  background: #ebeaf1;\n  color: #54556b;\n  font-size: 12px;\n  font-weight: 650;\n}\n\n.pf-connection .nrdb-ui-text-value::before {\n  content: \"\";\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: currentColor;\n}\n\n.pf-connection.pf-online .nrdb-ui-text-value {\n  background: #e8fff6;\n  color: #087956;\n}\n\n.pf-hero {\n  min-height: 106px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 24px;\n  border-radius: 16px;\n  background: #ffecc8;\n  color: #a84512;\n}\n\n.pf-hero h2 {\n  font-size: clamp(18px, 3vw, 25px);\n  font-weight: 750;\n}\n\n.pf-hero-icon {\n  display: grid;\n  place-items: center;\n  width: clamp(68px, 18vw, 220px);\n  min-height: 70px;\n  border-radius: 14px;\n  background: #fff6e5;\n  color: #d15a1a;\n}\n\n.pf-hero-group > .v-card {\n  background-color: transparent !important;\n  border: none;\n}\n\n.pf-food {\n  min-height: 210px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 18px;\n  padding: 12px;\n  text-align: center;\n}\n\n.pf-food-ring {\n  width: 116px;\n  aspect-ratio: 1;\n  display: grid;\n  place-content: center;\n  border: 8px solid #eee7ff;\n  border-radius: 50%;\n  color: #7438f5;\n}\n\n.pf-food-ring strong {\n  font-size: 34px;\n  line-height: 1;\n}\n\n.pf-food-ring small, .pf-food p {\n  color: #65677c;\n  font-size: 13px;\n}\n\n.pf-devices-layout .nrdb-layout-group--grid {\n  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n}\n\n.pf-devices-layout .nrdb-layout-group--grid > .nrdb-ui-widget {\n  grid-column: auto / span 1 !important;\n}\n\n.pf-device-tile {\n  --pf-tile: #7438f5;\n  min-height: 100px;\n  border-radius: 12px;\n  background: var(--pf-tile);\n  color: #fff;\n}\n\n.pf-device-tile .nrdb-ui-text,\n.pf-device-tile .nrdb-switch {\n  min-height: inherit;\n  padding: 12px 14px;\n}\n\n.pf-device-tile .nrdb-ui-text.nrdb-ui-text--col-center {\n  flex-flow: column nowrap;\n  align-items: flex-start;\n  justify-content: center;\n  gap: 4px;\n}\n\n.pf-device-tile .nrdb-switch {\n  align-items: center;\n}\n\n.pf-devices-layout .v-switch__track {\n  background-color: #30264b !important;\n  border: 1px solid #ede5ff;\n  opacity: 1 !important;\n}\n\n.pf-devices-layout .v-switch__thumb {\n  background-color: #fff !important;\n}\n\n.pf-devices-layout .v-switch:has(input:checked) .v-switch__track {\n  background-color: #d1fae5 !important;\n  border-color: #d1fae5;\n}\n\n.pf-devices-layout .v-switch:has(input:checked) .v-switch__thumb {\n  background-color: #065f46 !important;\n}\n\n.pf-device-tile .v-label,\n.pf-device-tile .nrdb-ui-text-label {\n  color: inherit;\n  opacity: 1;\n  font-weight: 650;\n}\n\n.pf-device-tile .nrdb-ui-text-value {\n  opacity: .9;\n  font-size: 12px;\n}\n\n.pf-buzzer { --pf-tile: #ff9064; color: #4d210e; }\n.pf-pir { --pf-tile: #38c8e5; color: #073846; }\n.pf-servo { --pf-tile: #ffc72c; color: #4b3300; }\n\n.pf-status-grid .nrdb-layout-group--grid {\n  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n}\n\n.pf-status-grid .pf-status {\n  grid-column: auto / span 1 !important;\n  min-width: 0;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--col-center,\n.pf-metric .nrdb-ui-text.nrdb-ui-text--col-center {\n  flex-flow: column nowrap;\n  align-items: flex-start;\n  gap: 4px;\n  padding: 4px 10px;\n  white-space: normal;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--col-center {\n  min-height: 72px;\n  justify-content: center;\n  padding: 10px 12px;\n  overflow: visible;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--wrap .nrdb-ui-text-value {\n  line-height: 1.35;\n  overflow: visible;\n  overflow-wrap: anywhere;\n}\n\n.pf-status .nrdb-ui-text-label, .pf-metric .nrdb-ui-text-label {\n  color: #65677c;\n  font-size: 13px;\n}\n\n.pf-status .nrdb-ui-text-value, .pf-metric .nrdb-ui-text-value {\n  color: #6930dc;\n  font-size: clamp(16px, 2vw, 22px);\n  font-weight: 750;\n}\n\n.pf-metric {\n  min-height: 82px;\n  border-radius: 12px;\n  background: white;\n}\n\n.pf-empty {\n  color: #65677c;\n}\n\n.pf-filter-group .v-btn {\n  border-radius: 20px;\n  letter-spacing: normal;\n  text-transform: none;\n}\n\n.pf-history-chart .nrdb-ui-chart-placeholder {\n  color: #65677c;\n}\n\n.pf-settings .nrdb-ui-form-actions {\n  display: flex;\n  justify-content: flex-end;\n}\n\n.pf-settings .nrdb-ui-form-actions .v-btn {\n  background-color: #d3f5de !important;\n  color: #166534 !important;\n  opacity: 1;\n}\n\n@media (min-width: 600px) {\n  .pf-connection-group {\n    position: fixed !important;\n    top: 5px;\n    right: 20px;\n    z-index: 1100;\n    width: 170px;\n  }\n}\n\n@media (max-width: 899px) {\n  .pf-status-grid .nrdb-layout-group--grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n\n@media (max-width: 575px) {\n  .v-app-bar .v-toolbar-title { font-size: 18px; }\n  .pf-hero { padding: 12px 16px; }\n  .pf-device-tile .nrdb-ui-text,\n  .pf-device-tile .nrdb-switch { padding: 8px; }\n}\n\n@media (max-width: 359px) {\n  .pf-status-grid .nrdb-layout-group--grid {\n    grid-template-columns: minmax(0, 1fr) !important;\n  }\n}\n\n@media (max-width: 479px) {\n  .pf-devices-layout .nrdb-layout-group--grid,\n  .pf-settings .nrdb-ui-form-rows--split {\n    grid-template-columns: minmax(0, 1fr) !important;\n  }\n}",
-        "storeOutMessages": false,
-        "passthru": false,
-        "resendOnRefresh": false,
-        "templateScope": "site:style",
-        "className": "",
-        "x": 1030,
-        "y": 140,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "pf-food-alert-tab",
-        "type": "tab",
-        "label": "Cảnh báo thức ăn",
-        "disabled": false,
-        "info": "",
-        "env": []
-    },
-    {
-        "id": "pf-food-alert-input",
-        "type": "link in",
-        "z": "pf-food-alert-tab",
-        "name": "Chức năng 5 · Bản đo định kỳ",
-        "links": [],
-        "wires": [
-            [
-                "pf-food-alert-evaluate"
-            ]
-        ],
-        "x": 195,
-        "y": 60
-    },
-    {
-        "id": "pf-food-sample-25",
-        "type": "inject",
-        "z": "pf-food-alert-tab",
-        "name": "Mẫu · Hạt còn 25%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "25",
-        "payloadType": "num",
-        "wires": [
-            [
-                "pf-food-alert-simulate"
-            ]
-        ],
-        "x": 175,
-        "y": 155
-    },
-    {
-        "id": "pf-food-sample-20",
-        "type": "inject",
-        "z": "pf-food-alert-tab",
-        "name": "Mẫu · Hạt còn 20%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "20",
-        "payloadType": "num",
-        "wires": [
-            [
-                "pf-food-alert-simulate"
-            ]
-        ],
-        "x": 175,
-        "y": 199
-    },
-    {
-        "id": "pf-food-sample-15",
-        "type": "inject",
-        "z": "pf-food-alert-tab",
-        "name": "Mẫu · Hạt còn 15%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "15",
-        "payloadType": "num",
-        "wires": [
-            [
-                "pf-food-alert-simulate"
-            ]
-        ],
-        "x": 175,
-        "y": 243
-    },
-    {
-        "id": "pf-food-sample-12",
-        "type": "inject",
-        "z": "pf-food-alert-tab",
-        "name": "Mẫu · Hạt còn 12%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "12",
-        "payloadType": "num",
-        "wires": [
-            [
-                "pf-food-alert-simulate"
-            ]
-        ],
-        "x": 175,
-        "y": 287
-    },
-    {
-        "id": "pf-food-sample-60",
-        "type": "inject",
-        "z": "pf-food-alert-tab",
-        "name": "Mẫu · Hạt còn 60%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "60",
-        "payloadType": "num",
-        "wires": [
-            [
-                "pf-food-alert-simulate"
-            ]
-        ],
-        "x": 175,
-        "y": 331
-    },
-    {
-        "id": "pf-food-sample-18",
-        "type": "inject",
-        "z": "pf-food-alert-tab",
-        "name": "Mẫu · Hạt còn 18%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "18",
-        "payloadType": "num",
-        "wires": [
-            [
-                "pf-food-alert-simulate"
-            ]
-        ],
-        "x": 175,
-        "y": 375
-    },
-    {
-        "id": "pf-food-sample-repeat",
-        "type": "inject",
-        "z": "pf-food-alert-tab",
-        "name": "Phát lại bản đo mẫu",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "payload": "repeat",
-        "payloadType": "str",
-        "wires": [
-            [
-                "pf-food-alert-simulate"
-            ]
-        ],
-        "x": 175,
-        "y": 419
-    },
-    {
-        "id": "pf-food-alert-simulate",
-        "type": "function",
-        "z": "pf-food-alert-tab",
-        "name": "Tạo bản đo mô phỏng",
-        "func": "let reading = context.get(\"lastReading\");\nif (msg.payload !== \"repeat\") {\n    const previousTime = reading ? Date.parse(reading.measuredAt) : 0;\n    const now = Math.max(Date.now(), previousTime + 1);\n    reading = {\n        deviceId: \"petfeeder-simulated\",\n        sampleId: msg._msgid,\n        foodPercent: msg.payload,\n        measuredAt: new Date(now).toISOString()\n    };\n    context.set(\"lastReading\", reading);\n}\nif (!reading) return null;\nmsg.foodAlertSimulated = true;\nmsg.payload = reading;\nreturn msg;",
-        "outputs": 1,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "outputLabels": [
-            "Bản đo simulated"
-        ],
-        "wires": [
-            [
-                "pf-food-alert-evaluate"
-            ]
-        ],
-        "x": 430,
-        "y": 275
-    },
-    {
-        "id": "pf-food-alert-evaluate",
-        "type": "function",
-        "z": "pf-food-alert-tab",
-        "name": "Kiểm tra ngưỡng và gửi trùng",
-        "func": "const simulated = msg.foodAlertSimulated === true;\nconst mode = simulated ? \"simulated\" : \"live\";\nconst reading = msg.payload;\nconst configuredThreshold = env.get(\"FOOD_LOW_THRESHOLD_PCT\");\nconst threshold = configuredThreshold === \"\" || configuredThreshold === undefined\n    ? 20 : Number(configuredThreshold);\nconst info = { mode, deviceId: reading?.deviceId, sampleId: reading?.sampleId,\n    foodPercent: Number.isFinite(reading?.foodPercent) ? reading.foodPercent : undefined, threshold };\nconst skip = status => [null, null, { payload: { ...info, status } }];\n\nif (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {\n    return skip(\"invalid-threshold\");\n}\nif (!reading || typeof reading.deviceId !== \"string\" || !/^[a-zA-Z0-9_-]{1,64}$/.test(reading.deviceId) ||\n    typeof reading.sampleId !== \"string\" || !reading.sampleId.trim() ||\n    !Number.isFinite(reading.foodPercent) || reading.foodPercent < 0 || reading.foodPercent > 100 ||\n    typeof reading.measuredAt !== \"string\" || !/(?:Z|[+-]\\d{2}:\\d{2})$/.test(reading.measuredAt)) {\n    return skip(\"invalid-reading\");\n}\nconst measuredAtMs = Date.parse(reading.measuredAt);\nif (!Number.isFinite(measuredAtMs)) return skip(\"invalid-reading\");\n\n// Mẫu mô phỏng có trạng thái riêng, lưu trong bộ nhớ.\nconst store = simulated ? undefined : \"foodAlerts\";\nconst stateKey = \"foodAlert_\" + mode + \"_\" + reading.deviceId;\nconst pendingKey = stateKey + \"_pending\";\nconst previous = flow.get(stateKey, store);\nif (previous?.sampleId === reading.sampleId || measuredAtMs <= (previous?.measuredAtMs ?? -Infinity)) {\n    return skip(\"duplicate-or-older\");\n}\n\nconst low = reading.foodPercent < threshold;\nconst alerted = low && previous?.alerted === true;\nflow.set(stateKey, { sampleId: reading.sampleId, measuredAtMs, alerted }, store);\nif (!low) {\n    flow.set(pendingKey, undefined);\n    return skip(\"at-or-above-threshold\");\n}\nif (alerted) return skip(\"already-alerted\");\nif (flow.get(pendingKey)) return skip(\"send-in-progress\");\n\nconst requestId = msg._msgid;\nflow.set(pendingKey, requestId);\nconst time = new Date(measuredAtMs).toLocaleString(\"vi-VN\", { timeZone: \"Asia/Ho_Chi_Minh\" });\nconst text = \"🐾 PetFeeder còn \" + reading.foodPercent + \"% thức ăn, dưới ngưỡng \" + threshold +\n    \"%. Đo lúc \" + time + \". Bạn hãy châm thêm hạt.\";\nconst request = { _msgid: requestId, foodAlert: { ...info, stateKey, pendingKey, requestId, attempt: 1, text } };\n\nif (simulated) return [null, { ...request, statusCode: 200, payload: { ok: true } }, null];\nreturn [request, null, null];",
-        "outputs": 3,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "outputLabels": [
-            "Gửi thật",
-            "Telegram mô phỏng",
-            "Kết quả kiểm tra"
-        ],
-        "wires": [
-            [
-                "pf-food-alert-prepare"
-            ],
-            [
-                "pf-food-alert-result"
-            ],
-            [
-                "pf-food-alert-debug"
-            ]
-        ],
-        "x": 490,
-        "y": 100
-    },
-    {
-        "id": "pf-food-alert-prepare",
-        "type": "function",
-        "z": "pf-food-alert-tab",
-        "name": "Tạo yêu cầu Telegram",
-        "func": "const alert = msg.foodAlert;\nif (!alert || flow.get(alert.pendingKey) !== alert.requestId) return null;\n\nconst token = env.get(\"TELEGRAM_BOT_TOKEN\");\nconst chatId = env.get(\"TELEGRAM_CHAT_ID\");\nif (typeof token !== \"string\" || !/^\\d+:[a-zA-Z0-9_-]+$/.test(token) ||\n    !/^-?\\d+$/.test(String(chatId ?? \"\"))) {\n    return [null, { _msgid: msg._msgid, foodAlert: alert, statusCode: \"configuration-error\" }];\n}\n\nmsg.url = \"https://api.telegram.org/bot\" + token + \"/sendMessage\";\nmsg.headers = { \"content-type\": \"application/json\" };\nmsg.requestTimeout = 8000;\nmsg.followRedirects = false;\nmsg.payload = { chat_id: chatId, text: alert.text };\nreturn [msg, null];",
-        "outputs": 2,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "outputLabels": [
-            "Yêu cầu HTTP",
-            "Lỗi cấu hình"
-        ],
-        "wires": [
-            [
-                "pf-food-alert-http"
-            ],
-            [
-                "pf-food-alert-result"
-            ]
-        ],
-        "x": 780,
-        "y": 80
-    },
-    {
-        "id": "pf-food-alert-http",
-        "type": "http request",
-        "z": "pf-food-alert-tab",
-        "name": "Telegram · sendMessage",
-        "method": "POST",
-        "ret": "obj",
-        "paytoqs": "ignore",
-        "url": "",
-        "tls": "",
-        "persist": false,
-        "proxy": "",
-        "insecureHTTPParser": false,
-        "authType": "",
-        "senderr": true,
-        "headers": [],
-        "wires": [
-            [
-                "pf-food-alert-result"
-            ]
-        ],
-        "x": 1030,
-        "y": 70
-    },
-    {
-        "id": "pf-food-alert-catch",
-        "type": "catch",
-        "z": "pf-food-alert-tab",
-        "name": "Lỗi kết nối Telegram",
-        "scope": [
-            "pf-food-alert-http"
-        ],
-        "uncaught": false,
-        "wires": [
-            [
-                "pf-food-alert-result"
-            ]
-        ],
-        "x": 1020,
-        "y": 137
-    },
-    {
-        "id": "pf-food-alert-result",
-        "type": "function",
-        "z": "pf-food-alert-tab",
-        "name": "Xác nhận gửi cảnh báo",
-        "func": "const alert = msg.foodAlert;\nif (!alert || flow.get(alert.pendingKey) !== alert.requestId) return null;\nconst store = alert.mode === \"simulated\" ? undefined : \"foodAlerts\";\nconst { mode, deviceId, sampleId, foodPercent, threshold, text } = alert;\nconst audit = (status, extra = {}) => ({ payload: {\n    mode, deviceId, sampleId, foodPercent, threshold, status, ...extra\n} });\n\nconst sent = msg.statusCode >= 200 && msg.statusCode < 300 && msg.payload?.ok === true;\nif (sent) {\n    const state = flow.get(alert.stateKey, store);\n    flow.set(alert.stateKey, { ...state, alerted: true }, store);\n    flow.set(alert.pendingKey, undefined);\n    return [audit(mode === \"simulated\" ? \"would-send\" : \"sent\", { text }), null];\n}\n\nconst retryAfter = msg.payload?.parameters?.retry_after;\nif (msg.statusCode === 429 && Number.isFinite(retryAfter) && retryAfter >= 0 && alert.attempt < 3) {\n    return [audit(\"retry-scheduled\", { retryAfter }),\n        { _msgid: msg._msgid, foodAlert: { ...alert, attempt: alert.attempt + 1 },\n            delay: Math.max(1000, retryAfter * 1000) }];\n}\n\nflow.set(alert.pendingKey, undefined);\nconst status = msg.statusCode === \"configuration-error\" ? \"configuration-error\" : \"send-failed\";\nconst errorCode = Number.isInteger(msg.statusCode) ? msg.statusCode : msg.error ? \"connection-error\" : undefined;\nreturn [audit(status, { errorCode }), null];",
-        "outputs": 2,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "outputLabels": [
-            "Kết quả",
-            "Thử lại"
-        ],
-        "wires": [
-            [
-                "pf-food-alert-debug"
-            ],
-            [
-                "pf-food-alert-retry"
-            ]
-        ],
-        "x": 810,
-        "y": 220
-    },
-    {
-        "id": "pf-food-alert-retry",
-        "type": "delay",
-        "z": "pf-food-alert-tab",
-        "name": "Chờ theo retry_after",
-        "pauseType": "delayv",
-        "timeout": "1",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "1",
-        "rateUnits": "second",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": false,
-        "allowrate": false,
-        "outputs": 1,
-        "wires": [
-            [
-                "pf-food-alert-prepare"
-            ]
-        ],
-        "x": 1040,
-        "y": 295
-    },
-    {
-        "id": "pf-food-alert-debug",
-        "type": "debug",
-        "z": "pf-food-alert-tab",
-        "name": "Kết quả cảnh báo thức ăn",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "wires": [],
-        "x": 810,
-        "y": 350
+        "id": "96ff331b46b9016e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "@flowfuse/node-red-dashboard": "1.38.0"
+        }
     }
 ]

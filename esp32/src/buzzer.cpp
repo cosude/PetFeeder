@@ -1,9 +1,8 @@
 #include "buzzer.h"
-
+#include "config.h"
 #include <Arduino.h>
 
 namespace {
-constexpr uint8_t BUZZER_PIN = 25;
 constexpr unsigned long BPM = 76;
 constexpr unsigned long NOTE_PLAY_PERCENT = 88;
 constexpr float PITCH_SHIFT = 1.000f;

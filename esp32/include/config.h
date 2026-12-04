@@ -1,34 +1,39 @@
 #pragma once
 
-// --- Network & MQTT ---
-#define WIFI_SSID "Wokwi-GUEST"
-#define WIFI_PASS ""
-#define MQTT_SERVER "broker.hivemq.com"
-#define MQTT_PORT 1883
+// --- MQTT Base & Topics ---
+#define MQTT_BASE_TOPIC      "petfeeder"
 
-#define MQTT_TOPIC_TELEMETRY "hcmus/petfeeder_2026/telemetry"
-#define MQTT_TOPIC_STATUS "hcmus/petfeeder_2026/status"
-#define MQTT_TOPIC_CONFIG_SET   "hcmus/petfeeder_2026/config/set"
-#define MQTT_TOPIC_CONFIG_STATE "hcmus/petfeeder_2026/config/state"
+#define TOPIC_AVAILABILITY   MQTT_BASE_TOPIC "/availability"
+#define TOPIC_TELEMETRY      MQTT_BASE_TOPIC "/telemetry"
+#define TOPIC_STATUS         MQTT_BASE_TOPIC "/status"
+#define TOPIC_CONFIG_SET     MQTT_BASE_TOPIC "/config/set"
+#define TOPIC_CONFIG_STATE   MQTT_BASE_TOPIC "/config/state"
+#define TOPIC_LED_SET        MQTT_BASE_TOPIC "/led/set"
+#define TOPIC_LED_STATE      MQTT_BASE_TOPIC "/led/state"
+#define TOPIC_BUZZER_SET     MQTT_BASE_TOPIC "/buzzer/set"
+#define TOPIC_BUZZER_STATE   MQTT_BASE_TOPIC "/buzzer/state"
 
 // --- Hardware Pins ---
-#define TRIG_PIN 5
-#define ECHO_PIN 18
-#define PIR_PIN 19
-#define SERVO_PIN 21
+#define TRIG_PIN   5
+#define ECHO_PIN   18
+#define PIR_PIN    19
+#define SERVO_PIN  21
+#define LED_PIN    23
+#define BUZZER_PIN 25
 
-// --- Container Calibration (in cm) ---
-#define CONTAINER_EMPTY_CM 25  // Distance from sensor to bottom of empty container
-#define CONTAINER_FULL_CM 3    // Distance from sensor to food when 100% full
-#define MAX_SENSOR_DIST_CM 100 // Max ping distance for NewPing
+// --- Container Calibration (cm) ---
+#define CONTAINER_EMPTY_CM 25
+#define CONTAINER_FULL_CM  3
+#define MAX_SENSOR_DIST_CM 100
 
-// --- Default Timing Settings (in seconds) ---
+// --- Default Timings ---
 #define DEFAULT_PIR_TIME_S    5
 #define DEFAULT_SERVO_OPEN_S  10
-#define DEFAULT_COOLDOWN_S    15   // Keep short for testing; change to 3h from UI
+#define DEFAULT_COOLDOWN_S    15
 #define TELEMETRY_INTERVAL_MS 5000
+#define WIFI_RETRY_MS         10000
+#define MQTT_RETRY_MS         3000
 
-// Shared runtime configuration (defined in NetworkManager.cpp)
 struct FeederConfig {
     unsigned long pirTimeSec;
     unsigned long servoOpenSec;

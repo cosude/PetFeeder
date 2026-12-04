@@ -15,6 +15,7 @@ bool hasFedOnce = false;
 
 void setupDispenser() {
     pinMode(PIR_PIN, INPUT);
+    ESP32PWM::allocateTimer(2);
     feederServo.setPeriodHertz(50);
     feederServo.attach(SERVO_PIN, 500, 2400); 
     

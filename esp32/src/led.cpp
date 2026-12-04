@@ -1,9 +1,8 @@
 #include "led.h"
-
+#include "config.h"
 #include <Arduino.h>
 
 namespace {
-constexpr uint8_t LED_PIN = 23;
 bool ledOn = false;
 }
 
