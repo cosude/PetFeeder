@@ -27,10 +27,10 @@ int getFoodPercentage() {
     if (distanceCm == 0) {
         return 0;
     }
-
+    Serial.print("Distance (cm): ");
+    Serial.println(distanceCm);
     // Clamp distance to container bounds
     distanceCm = constrain(distanceCm, CONTAINER_FULL_CM, CONTAINER_EMPTY_CM);
-
     // Map distance inversely: closer = fuller (100%), farther = emptier (0%)
     int percentage = map(distanceCm, CONTAINER_EMPTY_CM, CONTAINER_FULL_CM, 0, 100);
     return percentage;
