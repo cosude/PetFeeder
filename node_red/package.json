@@ -4,6 +4,7 @@
     "version": "0.0.1",
     "private": true,
     "dependencies": {
-        "@flowfuse/node-red-dashboard": "1.38.0"
+        "@flowfuse/node-red-dashboard": "1.38.0",
+        "@petfeeder/food-forecast": "file:src"
     }
 }

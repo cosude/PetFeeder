@@ -63,104 +63,6 @@
         "sessionExpiry": ""
     },
     {
-        "id": "cee0ae538f4dce07",
-        "type": "ui_base",
-        "theme": {
-            "name": "theme-custom",
-            "lightTheme": {
-                "default": "#0094CE",
-                "baseColor": "#7438f5",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": true,
-                "reset": false
-            },
-            "darkTheme": {
-                "default": "#097479",
-                "baseColor": "#097479",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": false
-            },
-            "customTheme": {
-                "name": "Untitled Theme 1",
-                "default": "#4B7930",
-                "baseColor": "#7438f5",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "reset": false
-            },
-            "themeState": {
-                "base-color": {
-                    "default": "#7438f5",
-                    "value": "#7438f5",
-                    "edited": true
-                },
-                "page-titlebar-backgroundColor": {
-                    "value": "#f6f7fb",
-                    "edited": true
-                },
-                "page-backgroundColor": {
-                    "value": "#f6f7fb",
-                    "edited": true
-                },
-                "page-sidebar-backgroundColor": {
-                    "value": "#7438f5",
-                    "edited": true
-                },
-                "group-textColor": {
-                    "value": "#000000",
-                    "edited": true
-                },
-                "group-borderColor": {
-                    "value": "#ffffff",
-                    "edited": true
-                },
-                "group-backgroundColor": {
-                    "value": "#ffffff",
-                    "edited": true
-                },
-                "widget-textColor": {
-                    "value": "#000000",
-                    "edited": true
-                },
-                "widget-backgroundColor": {
-                    "value": "#7438f5",
-                    "edited": false
-                },
-                "widget-borderColor": {
-                    "value": "#ffffff",
-                    "edited": true
-                },
-                "base-font": {
-                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-                }
-            },
-            "angularTheme": {
-                "primary": "indigo",
-                "accents": "blue",
-                "warn": "red",
-                "background": "grey",
-                "palette": "light"
-            }
-        },
-        "site": {
-            "name": "Pet Feeder",
-            "hideToolbar": "true",
-            "allowSwipe": "false",
-            "lockMenu": "icon",
-            "allowTempTheme": "true",
-            "dateFormat": "DD/MM/YYYY",
-            "sizes": {
-                "sx": 48,
-                "sy": 48,
-                "gx": 6,
-                "gy": 6,
-                "cx": 6,
-                "cy": 6,
-                "px": 0,
-                "py": 0
-            }
-        }
-    },
-    {
         "id": "pf-broker",
         "type": "mqtt-broker",
         "name": "Mosquitto nội bộ",
@@ -475,6 +377,15 @@
         "groupType": "default"
     },
     {
+        "id": "96ff331b46b9016e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "@flowfuse/node-red-dashboard": "1.38.0"
+        }
+    },
+    {
         "id": "f5c78c37d96c84f5",
         "type": "inject",
         "z": "3c3333b005d77c69",
@@ -625,7 +536,7 @@
         "type": "function",
         "z": "3c3333b005d77c69",
         "name": "Đồng bộ thiết bị, cảm biến & kết nối",
-        "func": "const devices = [\n    { key: \"ledState\", set: \"petfeeder/led/set\", state: \"petfeeder/led/state\" },\n    { key: \"buzzerState\", set: \"petfeeder/buzzer/set\", state: \"petfeeder/buzzer/state\" }\n];\nconst states = [\"ON\", \"OFF\"];\n\nfunction parseJson(payload) {\n    if (payload && typeof payload === \"object\") return payload;\n    if (typeof payload === \"string\") {\n        try { return JSON.parse(payload); } catch { return null; }\n    }\n    return null;\n}\n\n// 1. Lệnh điều khiển LED / Buzzer từ UI\nconst target = devices.find(device => device.set === msg.topic);\nif (target) {\n    const ready = context.get(\"online\") && states.includes(context.get(target.key));\n    if (!ready || !states.includes(msg.payload)) return null;\n    return [null, null, null, null, null, { topic: msg.topic, payload: msg.payload }, null, null, null];\n}\n\n// 2. Dữ liệu từ broker / ESP32\nif (msg.status) {\n    if (msg.status.fill === \"green\") return null;\n    context.set(\"online\", false);\n    for (const device of devices) context.set(device.key, null);\n    context.set(\"pirState\", null);\n    context.set(\"servoState\", null);\n} else if (msg.topic === \"petfeeder/availability\") {\n    const isOnline = msg.payload === \"online\";\n    context.set(\"online\", isOnline);\n    if (!isOnline) {\n        context.set(\"pirState\", null);\n        context.set(\"servoState\", null);\n    }\n} else if (msg.topic === \"petfeeder/telemetry\") {\n    const data = parseJson(msg.payload);\n    if (!data || typeof data.food_percentage !== \"number\") return null;\n    context.set(\"foodLevel\", data.food_percentage);\n    global.set(\"latest_food_percentage\", data.food_percentage);\n} else if (msg.topic === \"petfeeder/status\") {\n    const data = parseJson(msg.payload);\n    if (!data) return null;\n    if (typeof data.pir === \"boolean\") context.set(\"pirState\", data.pir);\n    if (typeof data.servo === \"boolean\") context.set(\"servoState\", data.servo);\n} else {\n    const device = devices.find(entry => entry.state === msg.topic);\n    if (device) {\n        if (!states.includes(msg.payload)) return null;\n        context.set(device.key, msg.payload);\n    }\n}\n\n// 3. Cập nhật UI\nconst online = context.get(\"online\") === true;\nconst updates = devices.flatMap(({ key }) => {\n    const state = context.get(key);\n    const known = states.includes(state);\n    const ready = online && known;\n    const switchUpdate = { enabled: ready };\n    if (known) switchUpdate.payload = state;\n    const label = !ready ? \"Chưa rõ\" : state === \"ON\" ? \"Đang bật\" : \"Đang tắt\";\n    return [switchUpdate, { payload: label }];\n});\n\nconst foodLevel = context.get(\"foodLevel\");\nconst pirState = context.get(\"pirState\");\nconst servoState = context.get(\"servoState\");\n\nconst foodMsg = typeof foodLevel === \"number\" ? { payload: foodLevel } : null;\nconst pirMsg = {\n    payload: !online || typeof pirState !== \"boolean\"\n        ? \"Chưa rõ\"\n        : pirState ? \"Phát hiện thú cưng\" : \"Không có chuyển động\"\n};\nconst servoMsg = {\n    payload: !online || typeof servoState !== \"boolean\"\n        ? \"Chưa rõ\"\n        : servoState ? \"Đang mở\" : \"Đang đóng\"\n};\n\nreturn [\n    ...updates,\n    { payload: online ? \"ESP32 Online\" : \"ESP32 ngoại tuyến\", class: online ? \"pf-online\" : \"\" },\n    null,\n    foodMsg,\n    pirMsg,\n    servoMsg\n];",
+        "func": "const devices = [\n    { key: \"ledState\", set: \"petfeeder/led/set\", state: \"petfeeder/led/state\" },\n    { key: \"buzzerState\", set: \"petfeeder/buzzer/set\", state: \"petfeeder/buzzer/state\" }\n];\nconst states = [\"ON\", \"OFF\"];\n\nfunction parseJson(payload) {\n    if (payload && typeof payload === \"object\") return payload;\n    if (typeof payload === \"string\") {\n        try { return JSON.parse(payload); } catch { return null; }\n    }\n    return null;\n}\n\n// 1. Lệnh điều khiển LED / Buzzer từ UI\nconst target = devices.find(device => device.set === msg.topic);\nif (target) {\n    const ready = context.get(\"online\") && states.includes(context.get(target.key));\n    if (!ready || !states.includes(msg.payload)) return null;\n    return [null, null, null, null, null, { topic: msg.topic, payload: msg.payload }, null, null, null];\n}\n\n// 2. Dữ liệu từ broker / ESP32\nif (msg.status) {\n    if (msg.status.fill === \"green\") return null;\n    context.set(\"online\", false);\n    flow.set(\"latest_food_reading\", undefined);\n    for (const device of devices) context.set(device.key, null);\n    context.set(\"pirState\", null);\n    context.set(\"servoState\", null);\n} else if (msg.topic === \"petfeeder/availability\") {\n    const isOnline = msg.payload === \"online\";\n    context.set(\"online\", isOnline);\n    if (!isOnline) {\n        flow.set(\"latest_food_reading\", undefined);\n        context.set(\"pirState\", null);\n        context.set(\"servoState\", null);\n    }\n} else if (msg.topic === \"petfeeder/telemetry\") {\n    const foodPercent = parseJson(msg.payload)?.food_percentage;\n    if (!Number.isFinite(foodPercent) || foodPercent < 0 || foodPercent > 100) return null;\n    context.set(\"foodLevel\", foodPercent);\n    if (context.get(\"online\") === true && msg.retain !== true) {\n        flow.set(\"latest_food_reading\", {\n            sampleId: msg._msgid,\n            foodPercent,\n            measuredAtMs: Date.now()\n        });\n    }\n} else if (msg.topic === \"petfeeder/status\") {\n    const data = parseJson(msg.payload);\n    if (!data) return null;\n    if (typeof data.pir === \"boolean\") context.set(\"pirState\", data.pir);\n    if (typeof data.servo === \"boolean\") context.set(\"servoState\", data.servo);\n} else {\n    const device = devices.find(entry => entry.state === msg.topic);\n    if (device) {\n        if (!states.includes(msg.payload)) return null;\n        context.set(device.key, msg.payload);\n    }\n}\n\n// 3. Cập nhật UI\nconst online = context.get(\"online\") === true;\nconst updates = devices.flatMap(({ key }) => {\n    const state = context.get(key);\n    const known = states.includes(state);\n    const ready = online && known;\n    const switchUpdate = { enabled: ready };\n    if (known) switchUpdate.payload = state;\n    const label = !ready ? \"Chưa rõ\" : state === \"ON\" ? \"Đang bật\" : \"Đang tắt\";\n    return [switchUpdate, { payload: label }];\n});\n\nconst foodLevel = context.get(\"foodLevel\");\nconst pirState = context.get(\"pirState\");\nconst servoState = context.get(\"servoState\");\n\nconst foodMsg = typeof foodLevel === \"number\" ? { payload: foodLevel } : null;\nconst pirMsg = {\n    payload: !online || typeof pirState !== \"boolean\"\n        ? \"Chưa rõ\"\n        : pirState ? \"Phát hiện thú cưng\" : \"Không có chuyển động\"\n};\nconst servoMsg = {\n    payload: !online || typeof servoState !== \"boolean\"\n        ? \"Chưa rõ\"\n        : servoState ? \"Đang mở\" : \"Đang đóng\"\n};\n\nreturn [\n    ...updates,\n    { payload: online ? \"ESP32 Online\" : \"ESP32 ngoại tuyến\", class: online ? \"pf-online\" : \"\" },\n    null,\n    foodMsg,\n    pirMsg,\n    servoMsg\n];",
         "outputs": 9,
         "timeout": "",
         "noerr": 0,
@@ -727,7 +638,7 @@
         "type": "function",
         "z": "3c3333b005d77c69",
         "name": "Chuẩn bị bản đo Cloud & Cảnh báo",
-        "func": "const pct = global.get(\"latest_food_percentage\");\nif (typeof pct !== \"number\") {\n    node.warn(\"Chưa có dữ liệu food_percentage để ghi log.\");\n    return null;\n}\n\nconst SUPABASE_URL = \"https://oenqtszcyorzibjeimwy.supabase.co\";\nconst SUPABASE_KEY = \"sb_publishable_GBtTv-EyQOZBkK4YTf6QgQ_EKKgGqzg\";\n\nconst postMsg = {\n    url: `${SUPABASE_URL}/rest/v1/food_history`,\n    headers: {\n        apikey: SUPABASE_KEY,\n        Authorization: `Bearer ${SUPABASE_KEY}`,\n        \"Content-Type\": \"application/json\",\n        Prefer: \"return=minimal\"\n    },\n    payload: { food_percentage: pct }\n};\n\nconst alertMsg = {\n    _msgid: msg._msgid,\n    payload: {\n        deviceId: \"esp32-petfeeder\",\n        sampleId: msg._msgid,\n        foodPercent: pct,\n        measuredAt: new Date().toISOString()\n    }\n};\n\nreturn [postMsg, alertMsg];",
+        "func": "// ESP32 báo mức hạt mỗi 5 giây. Lịch 22:00 chỉ dùng bản đo còn mới.\nconst maxAgeMs = 30_000;\nconst reading = flow.get(\"latest_food_reading\");\nconst ageMs = Date.now() - (reading?.measuredAtMs ?? 0);\nif (!reading || ageMs < 0 || ageMs > maxAgeMs) {\n    node.warn(\"Bỏ qua lần ghi 22:00 vì chưa có bản đo mới từ ESP32.\");\n    return null;\n}\n\nconst { sampleId, foodPercent, measuredAtMs } = reading;\n\nconst SUPABASE_URL = \"https://oenqtszcyorzibjeimwy.supabase.co\";\nconst SUPABASE_KEY = \"sb_publishable_GBtTv-EyQOZBkK4YTf6QgQ_EKKgGqzg\";\n\nconst cloud = {\n    url: `${SUPABASE_URL}/rest/v1/food_history`,\n    headers: {\n        apikey: SUPABASE_KEY,\n        Authorization: `Bearer ${SUPABASE_KEY}`,\n        \"Content-Type\": \"application/json\",\n        Prefer: \"return=minimal\"\n    },\n    payload: { food_percentage: foodPercent }\n};\nconst alert = {\n    payload: {\n        deviceId: \"esp32-petfeeder\",\n        sampleId,\n        foodPercent,\n        measuredAt: new Date(measuredAtMs).toISOString()\n    }\n};\n\nreturn [cloud, alert];",
         "outputs": 2,
         "timeout": "",
         "noerr": 0,
@@ -746,7 +657,7 @@
         ],
         "outputLabels": [
             "Supabase POST",
-            "Gửi sang Cảnh báo"
+            "Cảnh báo Telegram"
         ]
     },
     {
@@ -775,7 +686,7 @@
         "id": "e88d211f78fcbe18",
         "type": "link out",
         "z": "3c3333b005d77c69",
-        "name": "Gửi bản đo sang Cảnh báo",
+        "name": "Gửi bản đo 22:00 sang Cảnh báo",
         "mode": "link",
         "links": [
             "87eff2cb8083e457"
@@ -1102,7 +1013,7 @@
         "width": 0,
         "height": 0,
         "head": "",
-        "format": ".v-application {\n  font-family: Inter, system-ui, sans-serif;\n  color: #25243a;\n}\n\n.v-application .v-navigation-drawer {\n  background: #7438f5;\n  color: #fff;\n}\n\n.v-navigation-drawer .v-list-item {\n  margin: 6px;\n  border-radius: 12px;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item {\n  grid-template-columns: minmax(0, 1fr) 0 0;\n  padding-inline: 0;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item__prepend {\n  justify-content: center;\n  padding-inline: 0;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item__spacer {\n  display: none;\n}\n\n.v-navigation-drawer .v-list-item--active {\n  background: #fff;\n  color: #7438f5;\n}\n\n.v-navigation-drawer .v-list-item__overlay {\n  opacity: 0;\n}\n\n.v-application .v-app-bar {\n  background: #f6f7fb;\n  box-shadow: none;\n}\n\n.v-app-bar .v-toolbar-title {\n  font-size: 23px;\n  font-weight: 750;\n}\n\n.nrdb-ui-group > .v-card {\n  box-shadow: none;\n}\n\n.nrdb-ui-group .v-card-title {\n  color: #25243a;\n  font-size: 16px;\n  font-weight: 650;\n}\n\n.nrdb-ui-group.pf-connection-group > .v-card,\n.nrdb-ui-group.pf-filter-group > .v-card,\n.nrdb-ui-group.pf-metric-group > .v-card {\n  background-color: transparent !important;\n  border-color: transparent;\n}\n\n.pf-connection-group .v-card-text,\n.pf-filter-group .v-card-text,\n.pf-metric-group .v-card-text,\n.pf-hero-group .v-card-text {\n  padding: 0;\n}\n\n.pf-connection {\n  justify-self: end;\n}\n\n.pf-connection .nrdb-ui-text {\n  justify-content: flex-end;\n}\n\n.pf-connection .nrdb-ui-text-value {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 12px;\n  border-radius: 8px;\n  background: #ebeaf1;\n  color: #54556b;\n  font-size: 12px;\n  font-weight: 650;\n}\n\n.pf-connection .nrdb-ui-text-value::before {\n  content: \"\";\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: currentColor;\n}\n\n.pf-connection.pf-online .nrdb-ui-text-value {\n  background: #e8fff6;\n  color: #087956;\n}\n\n.pf-hero {\n  min-height: 106px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 24px;\n  border-radius: 16px;\n  background: #ffecc8;\n  color: #a84512;\n}\n\n.pf-hero h2 {\n  font-size: clamp(18px, 3vw, 25px);\n  font-weight: 750;\n}\n\n.pf-hero-icon {\n  display: grid;\n  place-items: center;\n  width: clamp(68px, 18vw, 220px);\n  min-height: 70px;\n  border-radius: 14px;\n  background: #fff6e5;\n  color: #d15a1a;\n}\n\n.pf-hero-group > .v-card {\n  background-color: transparent !important;\n  border: none;\n}\n\n.pf-food {\n  min-height: 210px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 18px;\n  padding: 12px;\n  text-align: center;\n}\n\n.pf-food-ring {\n  width: 116px;\n  aspect-ratio: 1;\n  display: grid;\n  place-content: center;\n  border: 8px solid #eee7ff;\n  border-radius: 50%;\n  color: #7438f5;\n}\n\n.pf-food-ring strong {\n  font-size: 34px;\n  line-height: 1;\n}\n\n.pf-food-ring small, .pf-food p {\n  color: #65677c;\n  font-size: 13px;\n}\n\n.pf-devices-layout .nrdb-layout-group--grid {\n  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n}\n\n.pf-devices-layout .nrdb-layout-group--grid > .nrdb-ui-widget {\n  grid-column: auto / span 1 !important;\n}\n\n.pf-device-tile {\n  --pf-tile: #7438f5;\n  min-height: 100px;\n  border-radius: 12px;\n  background: var(--pf-tile);\n  color: #fff;\n}\n\n.pf-device-tile .nrdb-ui-text,\n.pf-device-tile .nrdb-switch {\n  min-height: inherit;\n  padding: 12px 14px;\n}\n\n.pf-device-tile .nrdb-ui-text.nrdb-ui-text--col-center {\n  flex-flow: column nowrap;\n  align-items: flex-start;\n  justify-content: center;\n  gap: 4px;\n}\n\n.pf-device-tile .nrdb-switch {\n  align-items: center;\n}\n\n.pf-devices-layout .v-switch__track {\n  background-color: #30264b !important;\n  border: 1px solid #ede5ff;\n  opacity: 1 !important;\n}\n\n.pf-devices-layout .v-switch__thumb {\n  background-color: #fff !important;\n}\n\n.pf-devices-layout .v-switch:has(input:checked) .v-switch__track {\n  background-color: #d1fae5 !important;\n  border-color: #d1fae5;\n}\n\n.pf-devices-layout .v-switch:has(input:checked) .v-switch__thumb {\n  background-color: #065f46 !important;\n}\n\n.pf-device-tile .v-label,\n.pf-device-tile .nrdb-ui-text-label {\n  color: inherit;\n  opacity: 1;\n  font-weight: 650;\n}\n\n.pf-device-tile .nrdb-ui-text-value {\n  opacity: .9;\n  font-size: 12px;\n}\n\n.pf-buzzer { --pf-tile: #ff9064; color: #4d210e; }\n.pf-pir { --pf-tile: #38c8e5; color: #073846; }\n.pf-servo { --pf-tile: #ffc72c; color: #4b3300; }\n\n.pf-status-grid .nrdb-layout-group--grid {\n  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n}\n\n.pf-status-grid .pf-status {\n  grid-column: auto / span 1 !important;\n  min-width: 0;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--col-center,\n.pf-metric .nrdb-ui-text.nrdb-ui-text--col-center {\n  flex-flow: column nowrap;\n  align-items: flex-start;\n  gap: 4px;\n  padding: 4px 10px;\n  white-space: normal;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--col-center {\n  min-height: 72px;\n  justify-content: center;\n  padding: 10px 12px;\n  overflow: visible;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--wrap .nrdb-ui-text-value {\n  line-height: 1.35;\n  overflow: visible;\n  overflow-wrap: anywhere;\n}\n\n.pf-status .nrdb-ui-text-label, .pf-metric .nrdb-ui-text-label {\n  color: #65677c;\n  font-size: 13px;\n}\n\n.pf-status .nrdb-ui-text-value, .pf-metric .nrdb-ui-text-value {\n  color: #6930dc;\n  font-size: clamp(16px, 2vw, 22px);\n  font-weight: 750;\n}\n\n.pf-metric {\n  min-height: 82px;\n  border-radius: 12px;\n  background: white;\n}\n\n.pf-empty {\n  color: #65677c;\n}\n\n.pf-filter-group .v-btn {\n  border-radius: 20px;\n  letter-spacing: normal;\n  text-transform: none;\n}\n\n.pf-history-chart .nrdb-ui-chart-placeholder {\n  color: #65677c;\n}\n\n.pf-settings .nrdb-ui-form-actions {\n  display: flex;\n  justify-content: flex-end;\n}\n\n.pf-settings .nrdb-ui-form-actions .v-btn {\n  background-color: #d3f5de !important;\n  color: #166534 !important;\n  opacity: 1;\n}\n\n@media (min-width: 600px) {\n  .pf-connection-group {\n    position: fixed !important;\n    top: 5px;\n    right: 20px;\n    z-index: 1100;\n    width: 170px;\n  }\n}\n\n@media (max-width: 899px) {\n  .pf-status-grid .nrdb-layout-group--grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n\n@media (max-width: 575px) {\n  .v-app-bar .v-toolbar-title { font-size: 18px; }\n  .pf-hero { padding: 12px 16px; }\n  .pf-device-tile .nrdb-ui-text,\n  .pf-device-tile .nrdb-switch { padding: 8px; }\n}\n\n@media (max-width: 359px) {\n  .pf-status-grid .nrdb-layout-group--grid {\n    grid-template-columns: minmax(0, 1fr) !important;\n  }\n}\n\n@media (max-width: 479px) {\n  .pf-devices-layout .nrdb-layout-group--grid,\n  .pf-settings .nrdb-ui-form-rows--split {\n    grid-template-columns: minmax(0, 1fr) !important;\n  }\n}",
+        "format": ".v-application {\n  font-family: Inter, system-ui, sans-serif;\n  color: #25243a;\n}\n\n.v-application .v-navigation-drawer {\n  background: #7438f5;\n  color: #fff;\n}\n\n.v-navigation-drawer .v-list-item {\n  margin: 6px;\n  border-radius: 12px;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item {\n  grid-template-columns: minmax(0, 1fr) 0 0;\n  padding-inline: 0;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item__prepend {\n  justify-content: center;\n  padding-inline: 0;\n}\n\n.v-navigation-drawer--rail:not(.v-navigation-drawer--expand-on-hover.v-navigation-drawer--is-hovering) .v-list-item__spacer {\n  display: none;\n}\n\n.v-navigation-drawer .v-list-item--active {\n  background: #fff;\n  color: #7438f5;\n}\n\n.v-navigation-drawer .v-list-item__overlay {\n  opacity: 0;\n}\n\n.v-application .v-app-bar {\n  background: #f6f7fb;\n  box-shadow: none;\n}\n\n.v-app-bar .v-toolbar-title {\n  font-size: 23px;\n  font-weight: 750;\n}\n\n.nrdb-ui-group > .v-card {\n  box-shadow: none;\n}\n\n.nrdb-ui-group .v-card-title {\n  color: #25243a;\n  font-size: 16px;\n  font-weight: 650;\n}\n\n.nrdb-ui-group.pf-connection-group > .v-card,\n.nrdb-ui-group.pf-filter-group > .v-card,\n.nrdb-ui-group.pf-metric-group > .v-card {\n  background-color: transparent !important;\n  border-color: transparent;\n}\n\n.pf-connection-group .v-card-text,\n.pf-filter-group .v-card-text,\n.pf-metric-group .v-card-text,\n.pf-hero-group .v-card-text {\n  padding: 0;\n}\n\n.pf-connection {\n  justify-self: end;\n}\n\n.pf-connection .nrdb-ui-text {\n  justify-content: flex-end;\n}\n\n.pf-connection .nrdb-ui-text-value {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 12px;\n  border-radius: 8px;\n  background: #ebeaf1;\n  color: #54556b;\n  font-size: 12px;\n  font-weight: 650;\n}\n\n.pf-connection .nrdb-ui-text-value::before {\n  content: \"\";\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: currentColor;\n}\n\n.pf-connection.pf-online .nrdb-ui-text-value {\n  background: #e8fff6;\n  color: #087956;\n}\n\n.pf-hero {\n  min-height: 106px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 24px;\n  border-radius: 16px;\n  background: #ffecc8;\n  color: #a84512;\n}\n\n.pf-hero h2 {\n  font-size: clamp(18px, 3vw, 25px);\n  font-weight: 750;\n}\n\n.pf-hero-icon {\n  display: grid;\n  place-items: center;\n  width: clamp(68px, 18vw, 220px);\n  min-height: 70px;\n  border-radius: 14px;\n  background: #fff6e5;\n  color: #d15a1a;\n}\n\n.pf-hero-group > .v-card {\n  background-color: transparent !important;\n  border: none;\n}\n\n.pf-food {\n  min-height: 210px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 18px;\n  padding: 12px;\n  text-align: center;\n}\n\n.pf-food-ring {\n  width: 116px;\n  aspect-ratio: 1;\n  display: grid;\n  place-content: center;\n  border: 8px solid #eee7ff;\n  border-radius: 50%;\n  color: #7438f5;\n}\n\n.pf-food-ring strong {\n  font-size: 34px;\n  line-height: 1;\n}\n\n.pf-food-ring small, .pf-food p {\n  color: #65677c;\n  font-size: 13px;\n}\n\n.pf-devices-layout .nrdb-layout-group--grid {\n  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n}\n\n.pf-devices-layout .nrdb-layout-group--grid > .nrdb-ui-widget {\n  grid-column: auto / span 1 !important;\n}\n\n.pf-device-tile {\n  --pf-tile: #7438f5;\n  min-height: 100px;\n  border-radius: 12px;\n  background: var(--pf-tile);\n  color: #fff;\n}\n\n.pf-device-tile .nrdb-ui-text,\n.pf-device-tile .nrdb-switch {\n  min-height: inherit;\n  padding: 12px 14px;\n}\n\n.pf-device-tile .nrdb-ui-text.nrdb-ui-text--col-center {\n  flex-flow: column nowrap;\n  align-items: flex-start;\n  justify-content: center;\n  gap: 4px;\n}\n\n.pf-device-tile .nrdb-switch {\n  align-items: center;\n}\n\n.pf-devices-layout .v-switch__track {\n  background-color: #30264b !important;\n  border: 1px solid #ede5ff;\n  opacity: 1 !important;\n}\n\n.pf-devices-layout .v-switch__thumb {\n  background-color: #fff !important;\n}\n\n.pf-devices-layout .v-switch:has(input:checked) .v-switch__track {\n  background-color: #d1fae5 !important;\n  border-color: #d1fae5;\n}\n\n.pf-devices-layout .v-switch:has(input:checked) .v-switch__thumb {\n  background-color: #065f46 !important;\n}\n\n.pf-device-tile .v-label,\n.pf-device-tile .nrdb-ui-text-label {\n  color: inherit;\n  opacity: 1;\n  font-weight: 650;\n}\n\n.pf-device-tile .nrdb-ui-text-value {\n  opacity: .9;\n  font-size: 12px;\n}\n\n.pf-buzzer { --pf-tile: #ff9064; color: #4d210e; }\n.pf-pir { --pf-tile: #38c8e5; color: #073846; }\n.pf-servo { --pf-tile: #ffc72c; color: #4b3300; }\n\n.pf-status-grid .nrdb-layout-group--grid {\n  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n}\n\n.pf-status-grid .pf-status {\n  grid-column: auto / span 1 !important;\n  min-width: 0;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--col-center,\n.pf-metric .nrdb-ui-text.nrdb-ui-text--col-center {\n  flex-flow: column nowrap;\n  align-items: flex-start;\n  gap: 4px;\n  padding: 4px 10px;\n  white-space: normal;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--col-center {\n  min-height: 72px;\n  justify-content: center;\n  padding: 10px 12px;\n  overflow: visible;\n}\n\n.pf-status .nrdb-ui-text.nrdb-ui-text--wrap .nrdb-ui-text-value {\n  line-height: 1.35;\n  overflow: visible;\n  overflow-wrap: anywhere;\n}\n\n.pf-status .nrdb-ui-text-label, .pf-metric .nrdb-ui-text-label {\n  color: #65677c;\n  font-size: 13px;\n}\n\n.pf-status .nrdb-ui-text-value, .pf-metric .nrdb-ui-text-value {\n  color: #6930dc;\n  font-size: clamp(16px, 2vw, 22px);\n  font-weight: 750;\n}\n\n.pf-metric-group .nrdb-layout-group--grid {\n  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n}\n\n.pf-metric-group .pf-metric {\n  grid-column: auto / span 1 !important;\n  min-width: 0;\n  border-radius: 12px;\n  background: white;\n}\n\n.pf-metric .nrdb-ui-text.nrdb-ui-text--col-center {\n  justify-content: center;\n  min-height: 88px;\n  padding: 10px 12px;\n}\n\n.pf-metric .nrdb-ui-text-label, .pf-metric .nrdb-ui-text-value {\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n\n.pf-empty {\n  color: #65677c;\n}\n\n.pf-filter-group .v-btn {\n  border-radius: 20px;\n  letter-spacing: normal;\n  text-transform: none;\n}\n\n.pf-history-chart .nrdb-ui-chart-placeholder {\n  color: #65677c;\n}\n\n.pf-settings .nrdb-ui-form-actions {\n  display: flex;\n  justify-content: flex-end;\n}\n\n.pf-settings .nrdb-ui-form-actions .v-btn {\n  background-color: #d3f5de !important;\n  color: #166534 !important;\n  opacity: 1;\n}\n\n@media (min-width: 600px) {\n  .pf-connection-group {\n    position: fixed !important;\n    top: 5px;\n    right: 20px;\n    z-index: 1100;\n    width: 170px;\n  }\n}\n\n@media (max-width: 899px) {\n  .pf-status-grid .nrdb-layout-group--grid,\n  .pf-metric-group .nrdb-layout-group--grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n\n@media (max-width: 575px) {\n  .v-app-bar .v-toolbar-title { font-size: 18px; }\n  .pf-hero { padding: 12px 16px; }\n  .pf-device-tile .nrdb-ui-text,\n  .pf-device-tile .nrdb-switch { padding: 8px; }\n}\n\n@media (max-width: 359px) {\n  .pf-status-grid .nrdb-layout-group--grid {\n    grid-template-columns: minmax(0, 1fr) !important;\n  }\n}\n\n@media (max-width: 479px) {\n  .pf-metric-group .nrdb-layout-group--grid,\n  .pf-devices-layout .nrdb-layout-group--grid,\n  .pf-settings .nrdb-ui-form-rows--split {\n    grid-template-columns: minmax(0, 1fr) !important;\n  }\n}",
         "storeOutMessages": false,
         "passthru": false,
         "resendOnRefresh": false,
@@ -1131,7 +1042,7 @@
         "id": "87eff2cb8083e457",
         "type": "link in",
         "z": "c224fbbb6d580d2b",
-        "name": "Chức năng 5 · Bản đo định kỳ",
+        "name": "Chức năng 5 · Bản đo 22:00",
         "links": [
             "e88d211f78fcbe18"
         ],
@@ -1144,208 +1055,12 @@
         ]
     },
     {
-        "id": "2e7cecb55edaa391",
-        "type": "inject",
-        "z": "c224fbbb6d580d2b",
-        "name": "Mẫu · Hạt còn 25%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "25",
-        "payloadType": "num",
-        "x": 175,
-        "y": 155,
-        "wires": [
-            [
-                "dc8a65f487bc01fc"
-            ]
-        ]
-    },
-    {
-        "id": "c0c80e84cbcf5f52",
-        "type": "inject",
-        "z": "c224fbbb6d580d2b",
-        "name": "Mẫu · Hạt còn 20%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "20",
-        "payloadType": "num",
-        "x": 175,
-        "y": 199,
-        "wires": [
-            [
-                "dc8a65f487bc01fc"
-            ]
-        ]
-    },
-    {
-        "id": "370bf18fcb449010",
-        "type": "inject",
-        "z": "c224fbbb6d580d2b",
-        "name": "Mẫu · Hạt còn 15%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "15",
-        "payloadType": "num",
-        "x": 175,
-        "y": 243,
-        "wires": [
-            [
-                "dc8a65f487bc01fc"
-            ]
-        ]
-    },
-    {
-        "id": "926c1bed8826f0c7",
-        "type": "inject",
-        "z": "c224fbbb6d580d2b",
-        "name": "Mẫu · Hạt còn 12%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "12",
-        "payloadType": "num",
-        "x": 175,
-        "y": 287,
-        "wires": [
-            [
-                "dc8a65f487bc01fc"
-            ]
-        ]
-    },
-    {
-        "id": "609bce0461ac7988",
-        "type": "inject",
-        "z": "c224fbbb6d580d2b",
-        "name": "Mẫu · Hạt còn 60%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "60",
-        "payloadType": "num",
-        "x": 175,
-        "y": 331,
-        "wires": [
-            [
-                "dc8a65f487bc01fc"
-            ]
-        ]
-    },
-    {
-        "id": "f242a9a5ebb7c76d",
-        "type": "inject",
-        "z": "c224fbbb6d580d2b",
-        "name": "Mẫu · Hạt còn 18%",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "18",
-        "payloadType": "num",
-        "x": 175,
-        "y": 375,
-        "wires": [
-            [
-                "dc8a65f487bc01fc"
-            ]
-        ]
-    },
-    {
-        "id": "aa0349134864e940",
-        "type": "inject",
-        "z": "c224fbbb6d580d2b",
-        "name": "Phát lại bản đo mẫu",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "payload": "repeat",
-        "payloadType": "str",
-        "x": 175,
-        "y": 419,
-        "wires": [
-            [
-                "dc8a65f487bc01fc"
-            ]
-        ]
-    },
-    {
-        "id": "dc8a65f487bc01fc",
-        "type": "function",
-        "z": "c224fbbb6d580d2b",
-        "name": "Tạo bản đo mô phỏng",
-        "func": "let reading = context.get(\"lastReading\");\nif (msg.payload !== \"repeat\") {\n    const previousTime = reading ? Date.parse(reading.measuredAt) : 0;\n    const now = Math.max(Date.now(), previousTime + 1);\n    reading = {\n        deviceId: \"petfeeder-simulated\",\n        sampleId: msg._msgid,\n        foodPercent: msg.payload,\n        measuredAt: new Date(now).toISOString()\n    };\n    context.set(\"lastReading\", reading);\n}\nif (!reading) return null;\nmsg.foodAlertSimulated = true;\nmsg.payload = reading;\nreturn msg;",
-        "outputs": 1,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 430,
-        "y": 275,
-        "wires": [
-            [
-                "9eedcf167e70fe2d"
-            ]
-        ],
-        "outputLabels": [
-            "Bản đo simulated"
-        ]
-    },
-    {
         "id": "9eedcf167e70fe2d",
         "type": "function",
         "z": "c224fbbb6d580d2b",
         "name": "Kiểm tra ngưỡng và gửi trùng",
-        "func": "const simulated = msg.foodAlertSimulated === true;\nconst mode = simulated ? \"simulated\" : \"live\";\nconst reading = msg.payload;\nconst configuredThreshold = global.get(\"food_low_threshold\") ?? env.get(\"FOOD_LOW_THRESHOLD_PCT\");\nconst threshold = configuredThreshold === \"\" || configuredThreshold === undefined\n    ? 20 : Number(configuredThreshold);\nconst info = { mode, deviceId: reading?.deviceId, sampleId: reading?.sampleId,\n    foodPercent: Number.isFinite(reading?.foodPercent) ? reading.foodPercent : undefined, threshold };\nconst skip = status => [null, null, { payload: { ...info, status } }];\n\nif (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {\n    return skip(\"invalid-threshold\");\n}\nif (!reading || typeof reading.deviceId !== \"string\" || !/^[a-zA-Z0-9_-]{1,64}$/.test(reading.deviceId) ||\n    typeof reading.sampleId !== \"string\" || !reading.sampleId.trim() ||\n    !Number.isFinite(reading.foodPercent) || reading.foodPercent < 0 || reading.foodPercent > 100 ||\n    typeof reading.measuredAt !== \"string\" || !/(?:Z|[+-]\\d{2}:\\d{2})$/.test(reading.measuredAt)) {\n    return skip(\"invalid-reading\");\n}\nconst measuredAtMs = Date.parse(reading.measuredAt);\nif (!Number.isFinite(measuredAtMs)) return skip(\"invalid-reading\");\n\nconst store = simulated ? undefined : \"foodAlerts\";\nconst stateKey = \"foodAlert_\" + mode + \"_\" + reading.deviceId;\nconst pendingKey = stateKey + \"_pending\";\nconst previous = flow.get(stateKey, store);\nif (previous?.sampleId === reading.sampleId || measuredAtMs <= (previous?.measuredAtMs ?? -Infinity)) {\n    return skip(\"duplicate-or-older\");\n}\n\nconst low = reading.foodPercent < threshold;\nconst alerted = low && previous?.alerted === true;\nflow.set(stateKey, { sampleId: reading.sampleId, measuredAtMs, alerted }, store);\nif (!low) {\n    flow.set(pendingKey, undefined);\n    return skip(\"at-or-above-threshold\");\n}\nif (alerted) return skip(\"already-alerted\");\nif (flow.get(pendingKey)) return skip(\"send-in-progress\");\n\nconst requestId = msg._msgid;\nflow.set(pendingKey, requestId);\nconst time = new Date(measuredAtMs).toLocaleString(\"vi-VN\", { timeZone: \"Asia/Ho_Chi_Minh\" });\nconst text = \"🐾 PetFeeder còn \" + reading.foodPercent + \"% thức ăn, dưới ngưỡng \" + threshold +\n    \"%. Đo lúc \" + time + \". Bạn hãy châm thêm hạt.\";\nconst request = { _msgid: requestId, foodAlert: { ...info, stateKey, pendingKey, requestId, attempt: 1, text } };\n\nif (simulated) return [null, { ...request, statusCode: 200, payload: { ok: true } }, null];\nreturn [request, null, null];",
-        "outputs": 3,
+        "func": "const reading = msg.payload;\nconst configuredThreshold = global.get(\"food_low_threshold\", \"foodAlerts\")\n    ?? global.get(\"food_low_threshold\")\n    ?? env.get(\"FOOD_LOW_THRESHOLD_PCT\");\nconst threshold = configuredThreshold === \"\" || configuredThreshold === undefined\n    ? 20 : Number(configuredThreshold);\nconst info = { mode: \"live\", deviceId: reading?.deviceId, sampleId: reading?.sampleId,\n    foodPercent: Number.isFinite(reading?.foodPercent) ? reading.foodPercent : undefined, threshold };\nconst skip = status => [null, { payload: { ...info, status } }];\n\nif (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {\n    return skip(\"invalid-threshold\");\n}\nif (!reading || typeof reading.deviceId !== \"string\" || !/^[a-zA-Z0-9_-]{1,64}$/.test(reading.deviceId) ||\n    typeof reading.sampleId !== \"string\" || !reading.sampleId.trim() ||\n    !Number.isFinite(reading.foodPercent) || reading.foodPercent < 0 || reading.foodPercent > 100 ||\n    typeof reading.measuredAt !== \"string\" || !/(?:Z|[+-]\\d{2}:\\d{2})$/.test(reading.measuredAt)) {\n    return skip(\"invalid-reading\");\n}\nconst measuredAtMs = Date.parse(reading.measuredAt);\nif (!Number.isFinite(measuredAtMs)) return skip(\"invalid-reading\");\n\nconst store = \"foodAlerts\";\nconst stateKey = \"foodAlert_live_\" + reading.deviceId;\nconst pendingKey = stateKey + \"_pending\";\nconst previous = flow.get(stateKey, store);\nif (previous?.sampleId === reading.sampleId || measuredAtMs <= (previous?.measuredAtMs ?? -Infinity)) {\n    return skip(\"duplicate-or-older\");\n}\n\nconst low = reading.foodPercent < threshold;\nconst alerted = low && previous?.alerted === true;\nflow.set(stateKey, { sampleId: reading.sampleId, measuredAtMs, alerted }, store);\nif (!low) {\n    flow.set(pendingKey, undefined);\n    return previous?.alerted ? skip(\"at-or-above-threshold\") : null;\n}\nif (alerted || flow.get(pendingKey)) return null;\n\nconst requestId = msg._msgid;\nflow.set(pendingKey, requestId);\nconst time = new Date(measuredAtMs).toLocaleString(\"vi-VN\", { timeZone: \"Asia/Ho_Chi_Minh\" });\nconst text = \"🐾 PetFeeder còn \" + reading.foodPercent + \"% thức ăn, dưới ngưỡng \" + threshold +\n    \"%. Đo lúc \" + time + \". Bạn hãy châm thêm hạt.\";\nconst request = { _msgid: requestId, foodAlert: { ...info, stateKey, pendingKey, requestId, attempt: 1, text } };\n\nreturn [request, null];",
+        "outputs": 2,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
@@ -1357,15 +1072,11 @@
                 "caa02a78cf3067f7"
             ],
             [
-                "76955df0e42cb5b9"
-            ],
-            [
                 "1efb886d45ae5318"
             ]
         ],
         "outputLabels": [
-            "Gửi thật",
-            "Telegram mô phỏng",
+            "Gửi Telegram",
             "Kết quả kiểm tra"
         ]
     },
@@ -1441,7 +1152,7 @@
         "type": "function",
         "z": "c224fbbb6d580d2b",
         "name": "Xác nhận gửi cảnh báo",
-        "func": "const alert = msg.foodAlert;\nif (!alert || flow.get(alert.pendingKey) !== alert.requestId) return null;\nconst store = alert.mode === \"simulated\" ? undefined : \"foodAlerts\";\nconst { mode, deviceId, sampleId, foodPercent, threshold, text } = alert;\nconst audit = (status, extra = {}) => ({ payload: {\n    mode, deviceId, sampleId, foodPercent, threshold, status, ...extra\n} });\n\nconst sent = msg.statusCode >= 200 && msg.statusCode < 300 && msg.payload?.ok === true;\nif (sent) {\n    const state = flow.get(alert.stateKey, store);\n    flow.set(alert.stateKey, { ...state, alerted: true }, store);\n    flow.set(alert.pendingKey, undefined);\n    return [audit(mode === \"simulated\" ? \"would-send\" : \"sent\", { text }), null];\n}\n\nconst retryAfter = msg.payload?.parameters?.retry_after;\nif (msg.statusCode === 429 && Number.isFinite(retryAfter) && retryAfter >= 0 && alert.attempt < 3) {\n    return [audit(\"retry-scheduled\", { retryAfter }),\n        { _msgid: msg._msgid, foodAlert: { ...alert, attempt: alert.attempt + 1 },\n            delay: Math.max(1000, retryAfter * 1000) }];\n}\n\nflow.set(alert.pendingKey, undefined);\nconst status = msg.statusCode === \"configuration-error\" ? \"configuration-error\" : \"send-failed\";\nconst errorCode = Number.isInteger(msg.statusCode) ? msg.statusCode : msg.error ? \"connection-error\" : undefined;\nreturn [audit(status, { errorCode }), null];",
+        "func": "const alert = msg.foodAlert;\nif (!alert?.stateKey || flow.get(alert.pendingKey) !== alert.requestId) return null;\nconst store = \"foodAlerts\";\nconst { mode, deviceId, sampleId, foodPercent, threshold, text } = alert;\nconst audit = (status, extra = {}) => ({ payload: {\n    mode, deviceId, sampleId, foodPercent, threshold, status, ...extra\n} });\n\nconst sent = msg.statusCode >= 200 && msg.statusCode < 300 && msg.payload?.ok === true;\nif (sent) {\n    const state = flow.get(alert.stateKey, store);\n    flow.set(alert.stateKey, { ...state, alerted: true }, store);\n    flow.set(alert.pendingKey, undefined);\n    return [audit(\"sent\", { text }), null];\n}\n\nconst retryAfter = msg.payload?.parameters?.retry_after;\nif (msg.statusCode === 429 && Number.isFinite(retryAfter) && retryAfter >= 0 && alert.attempt < 3) {\n    return [audit(\"retry-scheduled\", { retryAfter }),\n        { _msgid: msg._msgid, foodAlert: { ...alert, attempt: alert.attempt + 1 },\n            delay: Math.max(1000, retryAfter * 1000) }];\n}\n\nflow.set(alert.pendingKey, undefined);\nconst status = msg.statusCode === \"configuration-error\" ? \"configuration-error\" : \"send-failed\";\nconst errorCode = Number.isInteger(msg.statusCode) ? msg.statusCode : msg.error ? \"connection-error\" : undefined;\nreturn [audit(status, { errorCode }), null];",
         "outputs": 2,
         "noerr": 0,
         "initialize": "",
@@ -1509,8 +1220,8 @@
         "type": "function",
         "z": "bb2f83757b317894",
         "name": "Tạo truy vấn Supabase (GET)",
-        "func": "const SUPABASE_URL = \"https://oenqtszcyorzibjeimwy.supabase.co\";\nconst SUPABASE_KEY = \"sb_publishable_GBtTv-EyQOZBkK4YTf6QgQ_EKKgGqzg\";\n\nconst range = (msg.payload && [\"7d\", \"30d\", \"month\"].includes(msg.payload))\n    ? msg.payload\n    : (flow.get(\"selected_range\") || \"7d\");\nflow.set(\"selected_range\", range);\n\nconst now = new Date();\nlet since;\nif (range === \"30d\") {\n    since = new Date(now.getTime() - 30 * 86400000);\n} else if (range === \"month\") {\n    since = new Date(now.getFullYear(), now.getMonth(), 1);\n} else {\n    since = new Date(now.getTime() - 7 * 86400000);\n}\n\nmsg.url = `${SUPABASE_URL}/rest/v1/food_history?select=created_at,food_percentage&created_at=gte.${encodeURIComponent(since.toISOString())}&order=created_at.asc`;\nmsg.headers = {\n    apikey: SUPABASE_KEY,\n    Authorization: `Bearer ${SUPABASE_KEY}`\n};\nreturn msg;",
-        "outputs": 1,
+        "func": "const SUPABASE_URL = \"https://oenqtszcyorzibjeimwy.supabase.co\";\nconst SUPABASE_KEY = \"sb_publishable_GBtTv-EyQOZBkK4YTf6QgQ_EKKgGqzg\";\n\nconst ranges = [\"7d\", \"30d\", \"month\"];\nconst range = ranges.includes(msg.payload)\n    ? msg.payload\n    : (flow.get(\"selected_range\") || \"7d\");\nflow.set(\"selected_range\", range);\nconst historyRequest = (flow.get(\"history_request_sequence\") ?? 0) + 1;\nflow.set(\"history_request_sequence\", historyRequest);\nmsg.historyRequest = historyRequest;\n\nconst now = new Date();\nlet since;\nif (range === \"30d\") {\n    since = new Date(now.getTime() - 30 * 86400000);\n} else if (range === \"month\") {\n    since = new Date(now.getFullYear(), now.getMonth(), 1);\n} else {\n    since = new Date(now.getTime() - 7 * 86400000);\n}\n\nmsg.url = `${SUPABASE_URL}/rest/v1/food_history?select=created_at,food_percentage&created_at=gte.${encodeURIComponent(since.toISOString())}&order=created_at.asc`;\nmsg.headers = {\n    apikey: SUPABASE_KEY,\n    Authorization: `Bearer ${SUPABASE_KEY}`\n};\nconst buttonUpdates = ranges.map(option => {\n    const selected = option === range;\n    return { ui_update: {\n        buttonColor: selected ? \"#7438f5\" : \"#ffffff\",\n        textColor: selected ? \"#ffffff\" : \"#54556b\"\n    } };\n});\nreturn [msg, ...buttonUpdates];",
+        "outputs": 4,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
@@ -1521,7 +1232,22 @@
         "wires": [
             [
                 "6bceb9a2d272335c"
+            ],
+            [
+                "550712acdb0f6db0"
+            ],
+            [
+                "064ce1e03ad57ddc"
+            ],
+            [
+                "76da73036a120195"
             ]
+        ],
+        "outputLabels": [
+            "Truy vấn Supabase",
+            "7 ngày",
+            "30 ngày",
+            "Tháng này"
         ]
     },
     {
@@ -1661,7 +1387,8 @@
         "y": 440,
         "wires": [
             [
-                "d357c4db0d6475a2"
+                "d357c4db0d6475a2",
+                "pf-food-forecast"
             ]
         ]
     },
@@ -1670,7 +1397,7 @@
         "type": "function",
         "z": "bb2f83757b317894",
         "name": "Định dạng biểu đồ Dashboard 2.0",
-        "func": "const rows = Array.isArray(msg.payload) ? msg.payload : [];\nif (rows.length === 0) {\n    return [\n        { payload: [] },\n        { payload: \"Chưa có dữ liệu lịch sử trong khoảng thời gian này\" }\n    ];\n}\n\nconst points = rows.map(r => ({\n    x: new Date(r.created_at).getTime(),\n    y: Number(r.food_percentage)\n}));\n\nreturn [\n    { action: \"replace\", topic: \"Lượng thức ăn (%)\", payload: points },\n    { payload: `Hiển thị ${points.length} bản ghi` }\n];",
+        "func": "if (msg.historyRequest !== flow.get(\"history_request_sequence\")) return null;\n\nconst rows = Array.isArray(msg.payload) ? msg.payload : [];\nif (rows.length === 0) {\n    return [\n        { payload: [] },\n        { payload: \"Chưa có dữ liệu lịch sử trong khoảng thời gian này\" }\n    ];\n}\n\nconst points = rows.map(r => ({\n    x: new Date(r.created_at).getTime(),\n    y: Number(r.food_percentage)\n}));\n\nreturn [\n    { action: \"replace\", topic: \"Lượng thức ăn (%)\", payload: points },\n    { payload: \"Hiển thị \" + points.length + \" bản ghi\" }\n];",
         "outputs": 2,
         "timeout": "",
         "noerr": 0,
@@ -1776,13 +1503,38 @@
         "wires": []
     },
     {
+        "id": "pf-food-forecast",
+        "type": "function",
+        "z": "bb2f83757b317894",
+        "name": "Dự báo ngày hết hạt · Hồi quy tuyến tính",
+        "func": "if (msg.historyRequest !== flow.get(\"history_request_sequence\")) return null;\n\nreturn { payload: forecastFood(msg.payload) };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "forecastFood",
+                "module": "@petfeeder/food-forecast"
+            }
+        ],
+        "x": 1130,
+        "y": 360,
+        "wires": [
+            [
+                "b5142a95a780c4df"
+            ]
+        ]
+    },
+    {
         "id": "b5142a95a780c4df",
         "type": "ui-text",
         "z": "bb2f83757b317894",
         "group": "pf-prediction",
         "order": 1,
         "width": 0,
-        "height": 1,
+        "height": 2,
         "name": "Trạng thái dự báo",
         "label": "",
         "format": "{{msg.payload}}",
@@ -1790,9 +1542,9 @@
         "style": false,
         "wrapText": true,
         "className": "pf-empty",
-        "value": "Chưa có dự báo",
-        "valueType": "str",
-        "x": 1430,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1460,
         "y": 360,
         "wires": []
     },
@@ -1869,11 +1621,35 @@
         ]
     },
     {
+        "id": "pf-init-telegram-threshold",
+        "type": "inject",
+        "z": "e1b138e605402529",
+        "name": "Hiển thị ngưỡng Telegram khi khởi động",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.2,
+        "topic": "petfeeder/settings/start",
+        "x": 490,
+        "y": 660,
+        "wires": [
+            [
+                "02de683de95e2d98"
+            ]
+        ]
+    },
+    {
         "id": "02de683de95e2d98",
         "type": "function",
         "z": "e1b138e605402529",
         "name": "Tạo gói tin cấu hình",
-        "func": "const form = msg.payload || {};\nconst payload = {};\n\nif (Number(form.pirSeconds) > 0) payload.pir_s = Math.round(Number(form.pirSeconds));\nif (Number(form.servoSeconds) > 0) payload.servo_s = Math.round(Number(form.servoSeconds));\nif (Number(form.feedingInterval) > 0) {\n    const unitMultiplier = { s: 1, m: 60, h: 3600 };\n    const mult = unitMultiplier[form.feedingUnit] || 3600; // defaults to hours if unselected\n    payload.cooldown_s = Math.round(Number(form.feedingInterval) * mult);\n}\n\nlet thresholdMsg = null;\nif (Number(form.foodThreshold) > 0 && Number(form.foodThreshold) <= 100) {\n    const t = Math.round(Number(form.foodThreshold));\n    global.set(\"food_low_threshold\", t);\n    thresholdMsg = { payload: `${t}%` };\n}\n\nif (Object.keys(payload).length === 0 && !thresholdMsg) {\n    node.warn(\"Nhập ít nhất một giá trị dương hợp lệ.\");\n    return [null, null, { payload: \"Vui lòng nhập ít nhất 1 thông số hợp lệ (> 0)\" }];\n}\n\nconst mqttMsg = Object.keys(payload).length > 0 ? { payload } : null;\nreturn [mqttMsg, thresholdMsg, { payload: \"Đã gửi cấu hình xuống ESP32...\" }];",
+        "func": "if (msg.topic === \"petfeeder/settings/start\") {\n    const configuredThreshold = global.get(\"food_low_threshold\", \"foodAlerts\")\n        ?? global.get(\"food_low_threshold\")\n        ?? env.get(\"FOOD_LOW_THRESHOLD_PCT\");\n    const threshold = configuredThreshold === \"\" || configuredThreshold === undefined\n        ? 20 : Number(configuredThreshold);\n    const display = Number.isFinite(threshold) && threshold >= 0 && threshold <= 100\n        ? threshold + \"%\" : \"Chưa hợp lệ\";\n    return [null, { payload: display }, null];\n}\n\nconst form = msg.payload || {};\nconst payload = {};\n\nif (Number(form.pirSeconds) > 0) payload.pir_s = Math.round(Number(form.pirSeconds));\nif (Number(form.servoSeconds) > 0) payload.servo_s = Math.round(Number(form.servoSeconds));\nif (Number(form.feedingInterval) > 0) {\n    const unitMultiplier = { s: 1, m: 60, h: 3600 };\n    const mult = unitMultiplier[form.feedingUnit] || 3600; // defaults to hours if unselected\n    payload.cooldown_s = Math.round(Number(form.feedingInterval) * mult);\n}\n\nlet thresholdMsg = null;\nconst thresholdInput = form.foodThreshold;\nif (thresholdInput !== undefined && thresholdInput !== null && String(thresholdInput).trim() !== \"\") {\n    const threshold = Number(thresholdInput);\n    if (!Number.isInteger(threshold) || threshold < 0 || threshold > 100) {\n        return [null, null, { payload: \"Nhập ngưỡng Telegram là số nguyên từ 0 đến 100%.\" }];\n    }\n    global.set(\"food_low_threshold\", threshold, \"foodAlerts\");\n    thresholdMsg = { payload: threshold + \"%\" };\n}\n\nif (Object.keys(payload).length === 0 && !thresholdMsg) {\n    node.warn(\"Nhập ít nhất một giá trị dương hợp lệ.\");\n    return [null, null, { payload: \"Vui lòng nhập ít nhất 1 thông số hợp lệ (> 0)\" }];\n}\n\nconst mqttMsg = Object.keys(payload).length > 0 ? { payload } : null;\nconst status = [];\nif (thresholdMsg) status.push(\"Đã lưu ngưỡng Telegram \" + thresholdMsg.payload + \".\");\nif (mqttMsg) status.push(\"Đã gửi cấu hình xuống ESP32.\");\nreturn [mqttMsg, thresholdMsg, { payload: status.join(\" \") }];",
         "outputs": 3,
         "timeout": "",
         "noerr": 0,
@@ -1924,9 +1700,9 @@
         "group": "pf-metrics",
         "order": 1,
         "width": 3,
-        "height": 1,
-        "name": "Ngưỡng cảnh báo thức ăn (%)",
-        "label": "Ngưỡng cảnh báo thức ăn (%)",
+        "height": 2,
+        "name": "Ngưỡng cảnh báo Telegram",
+        "label": "Ngưỡng cảnh báo Telegram",
         "format": "{{msg.payload}}",
         "layout": "col-center",
         "style": false,
@@ -1945,7 +1721,7 @@
         "group": "pf-metrics",
         "order": 2,
         "width": 3,
-        "height": 1,
+        "height": 2,
         "name": "Thời gian PIR phát hiện (s)",
         "label": "Thời gian PIR phát hiện (s)",
         "format": "{{msg.payload}}",
@@ -1969,7 +1745,7 @@
         "group": "pf-metrics",
         "order": 3,
         "width": 3,
-        "height": 1,
+        "height": 2,
         "name": "Thời gian mở Servo (s)",
         "label": "Thời gian mở Servo (s)",
         "format": "{{msg.payload}}",
@@ -1990,7 +1766,7 @@
         "group": "pf-metrics",
         "order": 4,
         "width": 3,
-        "height": 1,
+        "height": 2,
         "name": "Thời gian chờ giữa các lần cho ăn (h)",
         "label": "Thời gian chờ giữa các lần cho ăn (h)",
         "format": "{{msg.payload}}",
@@ -2019,7 +1795,7 @@
         "height": 0,
         "options": [
             {
-                "label": "Ngưỡng cảnh báo thức ăn (%)",
+                "label": "Ngưỡng cảnh báo Telegram (%)",
                 "key": "foodThreshold",
                 "type": "number",
                 "required": false,
@@ -2118,14 +1894,5 @@
         "x": 1870,
         "y": 560,
         "wires": []
-    },
-    {
-        "id": "96ff331b46b9016e",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "node-red-dashboard": "3.6.6",
-            "@flowfuse/node-red-dashboard": "1.38.0"
-        }
     }
 ]

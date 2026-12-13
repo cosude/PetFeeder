@@ -1,0 +1,6 @@
+{
+    "name": "@petfeeder/food-forecast",
+    "version": "1.0.0",
+    "private": true,
+    "main": "food-forecast.js"
+}
