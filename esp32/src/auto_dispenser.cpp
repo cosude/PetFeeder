@@ -70,7 +70,7 @@ void updateDispenserLoop() {
         }
     } 
     // if cat is already there before but no longer making motion (accounting for PIR short delay), stop the motion duration and set cat gone.
-    if (isCatPresent && (now - lastMotionTime >= PIR_DELAY_MS)) {
+    else if (isCatPresent && (now - lastMotionTime >= PIR_DELAY_MS)) {
         isCatPresent = false; // set cat gone
         publishDeviceStatus(false, false); // update pir status - false
         Serial.println("Motion stopped. Timer reset.");

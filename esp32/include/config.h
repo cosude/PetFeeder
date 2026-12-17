@@ -22,14 +22,14 @@
 #define BUZZER_PIN 33
 
 // --- Container Calibration (cm) ---
-#define CONTAINER_EMPTY_CM 20
+#define CONTAINER_EMPTY_CM 24
 #define CONTAINER_FULL_CM  5
 #define MAX_SENSOR_DIST_CM 100
 
 // --- Default Timings ---
 #define DEFAULT_PIR_TIME_S    5
 #define DEFAULT_SERVO_OPEN_S  1
-#define DEFAULT_COOLDOWN_S    10
+#define DEFAULT_COOLDOWN_S    10000
 #define TELEMETRY_INTERVAL_MS 5000
 #define WIFI_RETRY_MS         10000
 #define MQTT_RETRY_MS         3000

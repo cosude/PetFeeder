@@ -39,8 +39,8 @@ bool publishJson(const char* topic, const JsonDocument& doc, bool retained = fal
     if (!mqttClient.connected()) return false;
 
     char buffer[192];
-    size_t len = serializeJson(doc, buffer, sizeof(buffer));
-    bool ok = mqttClient.publish(topic, reinterpret_cast<const uint8_t*>(buffer), len, retained);
+    serializeJson(doc, buffer, sizeof(buffer));
+    bool ok = mqttClient.publish(topic, buffer, retained);
     if (ok) {
         Serial.printf("PUB [%s]: %s\n", topic, buffer);
     }

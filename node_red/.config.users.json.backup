@@ -18,18 +18,19 @@
                     "v": 4,
                     "tabs": [],
                     "primary": {
-                        "width": 300,
+                        "width": 180,
                         "top": {
                             "tabs": [
                                 "version-control",
                                 "info",
                                 "help",
                                 "config",
-                                "context"
+                                "context",
+                                "dashboard-2.0"
                             ],
-                            "height": 275.31233399999996,
+                            "height": 343.739334,
                             "hidden": false,
-                            "active": "info"
+                            "active": "dashboard-2.0"
                         },
                         "bottom": {
                             "tabs": [
@@ -45,7 +46,7 @@
                             "tabs": [
                                 "explorer"
                             ],
-                            "height": 275.31233399999996,
+                            "height": 238.31233400000002,
                             "hidden": false,
                             "active": "explorer"
                         },
@@ -58,6 +59,9 @@
                         }
                     }
                 }
+            },
+            "tours": {
+                "welcome": "5.0.9"
             }
         },
         "git": {
@@ -72,6 +76,8 @@
             "workflow": {
                 "mode": "manual"
             }
-        }
+        },
+        "menu-menu-item-left-sidebar": true,
+        "menu-menu-item-right-sidebar": true
     }
 }
